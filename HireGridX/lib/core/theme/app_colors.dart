@@ -87,3 +87,17 @@ class AppColors {
     colors: [forestGreen, sandBeige],
   );
 }
+
+extension AppThemeColors on BuildContext {
+  bool get isDark => Theme.of(this).brightness == Brightness.dark;
+  Color get bgColor => isDark ? const Color(0xFF111827) : AppColors.warmCream;
+  Color get cardColor => isDark ? const Color(0xFF1F2937) : AppColors.surfaceCard;
+  Color get cardColorElevated => isDark ? const Color(0xFF1F2937) : AppColors.surfaceCardElevated;
+  Color get inputColor => isDark ? const Color(0xFF1F2937) : AppColors.surfaceInput;
+  Color get borderColor => isDark ? const Color(0xFF374151) : AppColors.borderSubtle;
+  Color get textPrimary => isDark ? const Color(0xFFF9FAFB) : AppColors.textPrimary;
+  Color get textSecondary => isDark ? const Color(0xFFD1D5DB) : AppColors.textSecondary;
+  Color get textMuted => AppColors.textMuted;
+  Color get primaryGreen => isDark ? const Color(0xFF22C55E) : AppColors.primaryGreen;
+  Color get activeTabBg => isDark ? const Color(0xFF14532D) : const Color(0xFFDCFCE7);
+}

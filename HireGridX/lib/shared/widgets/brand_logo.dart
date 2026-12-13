@@ -73,7 +73,7 @@ class HireGridLogo extends StatelessWidget {
           Text(
             subtitle!,
             style: AppTextStyles.bodySm.copyWith(
-              color: AppColors.textSecondary,
+              color: context.textSecondary,
               letterSpacing: 0.5,
             ),
           ),

@@ -34,8 +34,8 @@ class SubscriptionsHistoryScreen extends ConsumerWidget {
                 width: double.infinity,
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [AppColors.paleMint, AppColors.warmCream],
+                  gradient: LinearGradient(
+                    colors: [AppColors.paleMint, context.bgColor],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                   ),
@@ -73,7 +73,7 @@ class SubscriptionsHistoryScreen extends ConsumerWidget {
                     const SizedBox(height: 4),
                     Text(
                       'Full access to 20+ Tech Companies, Gate Mocks & Diagnostic Reports.',
-                      style: AppTextStyles.bodySm.copyWith(color: AppColors.textSecondary),
+                      style: AppTextStyles.bodySm.copyWith(color: context.textSecondary),
                     ),
                   ],
                 ),
@@ -122,9 +122,9 @@ class SubscriptionsHistoryScreen extends ConsumerWidget {
                       return Container(
                         padding: const EdgeInsets.all(16),
                         decoration: BoxDecoration(
-                          color: AppColors.surfaceCard,
+                          color: context.cardColor,
                           borderRadius: BorderRadius.circular(16),
-                          border: Border.all(color: AppColors.borderSubtle),
+                          border: Border.all(color: context.borderColor),
                         ),
                         child: Row(
                           children: [
@@ -146,7 +146,7 @@ class SubscriptionsHistoryScreen extends ConsumerWidget {
                                   const SizedBox(height: 2),
                                   Text(
                                     '₹${item.amountInr} • UTR: ${item.transactionId}',
-                                    style: AppTextStyles.bodySm.copyWith(color: AppColors.textSecondary),
+                                    style: AppTextStyles.bodySm.copyWith(color: context.textSecondary),
                                   ),
                                 ],
                               ),

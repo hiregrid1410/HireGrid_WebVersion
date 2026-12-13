@@ -1,5 +1,6 @@
 import { PlatformSelector, PlatformBadge, PlatformFilterTabs } from "./PlatformSelector";
 import React, { useState, useEffect } from "react";
+import { subscribeRealtime } from "../../lib/realtime";
 import {
   Plus,
   Trash2,
@@ -115,7 +116,17 @@ export function AdminCompaniesTab({
       },
       (error) => handleFirestoreError(error, OperationType.LIST, "companies"),
     );
-    return () => unsub();
+
+    const unsubRealtime = subscribeRealtime((event) => {
+      if (event.entity === "company" || event.entity === "branch") {
+        fetchCompanies();
+      }
+    });
+
+    return () => {
+      unsub();
+      unsubRealtime();
+    };
   }, []);
 
   const handleImageUpload = (e) => {
@@ -198,6 +209,9 @@ export function AdminCompaniesTab({
         );
       }
 
+      showToast(editingCompanyId ? "Company updated successfully!" : "Company created successfully!", "success");
+      await fetchCompanies();
+
       setIsCreating(false);
       setEditingCompanyId(null);
       setName("");
@@ -212,6 +226,8 @@ export function AdminCompaniesTab({
       setAssignmentScope("ALL");
       setSelectedBranchIds([]);
     } catch (err) {
+      console.error("Save company error:", err);
+      showToast(err.response?.data?.error || err.message || "Failed to save company", "error");
       handleFirestoreError(err, OperationType.WRITE, "companies");
     }
   };
@@ -224,7 +240,11 @@ export function AdminCompaniesTab({
       if (isContentManager && company) {
         await logAudit(userName, `Deleted Company: ${company.name}`);
       }
+      showToast("Company deleted successfully!", "success");
+      await fetchCompanies();
     } catch (err) {
+      console.error("Delete company error:", err);
+      showToast(err.response?.data?.error || err.message || "Failed to delete company", "error");
       handleFirestoreError(err, OperationType.DELETE, "companies");
     } finally {
       setDeleteId(null);

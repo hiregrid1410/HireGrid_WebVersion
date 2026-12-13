@@ -5,6 +5,7 @@ import '../models/question_model.dart';
 import '../models/mission_model.dart';
 import '../models/plan_model.dart';
 import '../models/device_model.dart';
+import '../models/news_model.dart';
 import '../repositories/app_repositories.dart';
 import 'mock_data.dart';
 
@@ -71,7 +72,7 @@ class MockAuthRepository implements AuthRepository {
 
 class MockCompanyRepository implements CompanyRepository {
   @override
-  Future<List<CompanyModel>> getCompanies({String? filter}) async {
+  Future<List<CompanyModel>> getCompanies({String? filter, bool forceRefresh = false}) async {
     await Future.delayed(const Duration(milliseconds: 500));
     if (filter == 'premium') {
       return MockData.companies.where((c) => c.tier == CompanyTier.premium).toList();
@@ -345,5 +346,20 @@ class MockStorageRepository implements StorageRepository {
   Future<String> uploadMedia(String filePath, {String purpose = 'payment-proof'}) async {
     await Future.delayed(const Duration(milliseconds: 600));
     return 'https://hiregridx.storage.local/uploads/$filePath';
+  }
+}
+
+class MockNewsRepository implements NewsRepository {
+  @override
+  Future<List<NewsPostModel>> getPublishedNews({bool forceRefresh = false}) async {
+    await Future.delayed(const Duration(milliseconds: 300));
+    return [
+      NewsPostModel(
+        id: 'mock_news_1',
+        title: 'Placement Season 2026: TCS & Infosys Registration',
+        body: 'Eligible 7th & 8th semester students must submit their verified profiles by Friday.',
+        publishedAt: DateTime.now().subtract(const Duration(hours: 2)),
+      ),
+    ];
   }
 }

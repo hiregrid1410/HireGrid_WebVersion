@@ -3,6 +3,7 @@ const crypto = require("crypto");
 const cacheService = require("../../services/cache.service");
 const { ApiError } = require("../../utils/ApiError");
 const { isValidPlatform } = require("../../utils/platformHelper");
+const { broadcastEntityEvent } = require("../../services/realtime.service");
 
 class BranchesService {
   async getBranches(platform = null, userRole = null) {
@@ -78,6 +79,13 @@ class BranchesService {
     }
 
     cacheService.clear();
+    broadcastEntityEvent({
+      entity: "branch",
+      action: check.rows.length > 0 ? "updated" : "created",
+      id: branchId,
+      platform,
+      data: { id: branchId, name, code, platform, status: status || "ACTIVE", isGeneral: !!isGeneral }
+    });
     return { id: branchId };
   }
 
@@ -89,6 +97,13 @@ class BranchesService {
 
     await pool.query("DELETE FROM branches WHERE id = $1", [id]);
     cacheService.clear();
+    broadcastEntityEvent({
+      entity: "branch",
+      action: "deleted",
+      id,
+      platform: "both",
+      data: { id }
+    });
     return { success: true };
   }
 
@@ -147,6 +162,13 @@ class BranchesService {
       ).catch(e => console.error("Mapping audit log error:", e));
 
       cacheService.clear();
+      broadcastEntityEvent({
+        entity: "company",
+        action: "mapping_updated",
+        id: companyId,
+        platform: "both",
+        data: { companyId, assignmentScope, branchIds }
+      });
       return { success: true };
     } catch (err) {
       await client.query("ROLLBACK");
@@ -223,6 +245,13 @@ class BranchesService {
       ).catch(e => console.error("Mapping audit log error:", e));
 
       cacheService.clear();
+      broadcastEntityEvent({
+        entity: "company",
+        action: "mapping_batch_updated",
+        id: "batch",
+        platform: "both",
+        data: { companyIds, assignmentScope, branchIds }
+      });
       return { success: true };
     } catch (err) {
       await client.query("ROLLBACK");

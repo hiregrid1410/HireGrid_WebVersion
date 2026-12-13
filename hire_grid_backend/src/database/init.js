@@ -879,6 +879,35 @@ async function initDb() {
         console.warn("Safety platform sync warning:", safeErr.message);
       }
     }
+
+    // v12: News Posts table creation
+    const v12Check = await pool.query("SELECT 1 FROM schema_migrations WHERE version = 'v12_news_posts'");
+    if (v12Check.rows.length === 0) {
+      try {
+        await pool.query(`
+          CREATE TABLE IF NOT EXISTS news_posts (
+            id VARCHAR(64) PRIMARY KEY,
+            title VARCHAR(255) NOT NULL,
+            body TEXT NOT NULL,
+            image_url TEXT,
+            status VARCHAR(32) NOT NULL DEFAULT 'draft',
+            platform VARCHAR(10) NOT NULL DEFAULT 'app',
+            created_by VARCHAR(64),
+            created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+            updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+            published_at TIMESTAMP WITH TIME ZONE
+          );
+
+          CREATE INDEX IF NOT EXISTS idx_news_posts_status ON news_posts(status);
+          CREATE INDEX IF NOT EXISTS idx_news_posts_platform ON news_posts(platform);
+          CREATE INDEX IF NOT EXISTS idx_news_posts_published_at ON news_posts(published_at DESC);
+          INSERT INTO schema_migrations (version) VALUES ('v12_news_posts') ON CONFLICT DO NOTHING;
+        `);
+        console.log("News Posts table (v12) created successfully.");
+      } catch (errV12) {
+        console.error("Failed to run news_posts migration v12:", errV12.message);
+      }
+    }
   } catch (err) {
     console.error("Database initialization failed:", err.message);
   }

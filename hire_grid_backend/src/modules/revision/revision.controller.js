@@ -1,6 +1,7 @@
 const { pool } = require("../../database/connection");
 const crypto = require("crypto");
 const { isValidPlatform, checkItemPlatformAccess, validateContentManagerPlatformAccess } = require("../../utils/platformHelper");
+const { broadcastEntityEvent } = require("../../services/realtime.service");
 
 class RevisionController {
   // ==========================================
@@ -34,34 +35,79 @@ class RevisionController {
         ORDER BY rm.created_at DESC
       `);
 
-      const modulesWithPool = await Promise.all(
-        result.rows.map(async (row) => {
-          let poolCount = 0;
+      if (result.rows.length === 0) {
+        return res.json({ success: true, revisionModules: [] });
+      }
+
+      // Collect all required module IDs and topic IDs for single-pass aggregation
+      const allModuleIdsSet = new Set();
+      const allTopicIdsSet = new Set();
+
+      for (const row of result.rows) {
+        const sourceModIds = Array.isArray(row.sourceModuleIds) ? row.sourceModuleIds : [];
+        if (sourceModIds.length > 0) {
+          sourceModIds.forEach((id) => allModuleIdsSet.add(id));
+        } else {
           const sourceTopicId = row.sourceTopicId || row.topicId;
-          const sourceModIds = Array.isArray(row.sourceModuleIds) ? row.sourceModuleIds : [];
+          if (sourceTopicId) allTopicIdsSet.add(sourceTopicId);
+        }
+      }
 
-          if (sourceModIds.length > 0) {
-            const countRes = await pool.query(
-              `SELECT COUNT(*) FROM questions WHERE module_id = ANY($1::varchar[])`,
-              [sourceModIds]
-            );
-            poolCount = parseInt(countRes.rows[0].count, 10);
-          } else if (sourceTopicId) {
-            const countRes = await pool.query(
-              `SELECT COUNT(*) FROM questions q
-               INNER JOIN modules m ON q.module_id = m.id
-               WHERE m.parent_id = $1 OR q.module_id = $1`,
-              [sourceTopicId]
-            );
-            poolCount = parseInt(countRes.rows[0].count, 10);
+      const modCountsMap = new Map();
+      if (allModuleIdsSet.size > 0) {
+        const modCountsRes = await pool.query(
+          `SELECT module_id, COUNT(*)::int AS count FROM questions WHERE module_id = ANY($1::varchar[]) GROUP BY module_id`,
+          [Array.from(allModuleIdsSet)]
+        );
+        for (const r of modCountsRes.rows) {
+          modCountsMap.set(r.module_id, r.count);
+        }
+      }
+
+      const topicCountsMap = new Map();
+      if (allTopicIdsSet.size > 0) {
+        const topicCountsRes = await pool.query(
+          `SELECT m.parent_id AS topic_id, COUNT(*)::int AS count 
+           FROM questions q
+           INNER JOIN modules m ON q.module_id = m.id
+           WHERE m.parent_id = ANY($1::varchar[])
+           GROUP BY m.parent_id`,
+          [Array.from(allTopicIdsSet)]
+        );
+        for (const r of topicCountsRes.rows) {
+          topicCountsMap.set(r.topic_id, r.count);
+        }
+        // Also check if any questions directly have module_id = topic_id
+        const directTopicCountsRes = await pool.query(
+          `SELECT module_id AS topic_id, COUNT(*)::int AS count 
+           FROM questions 
+           WHERE module_id = ANY($1::varchar[])
+           GROUP BY module_id`,
+          [Array.from(allTopicIdsSet)]
+        );
+        for (const r of directTopicCountsRes.rows) {
+          topicCountsMap.set(r.topic_id, (topicCountsMap.get(r.topic_id) || 0) + r.count);
+        }
+      }
+
+      const modulesWithPool = result.rows.map((row) => {
+        let poolCount = 0;
+        const sourceTopicId = row.sourceTopicId || row.topicId;
+        const sourceModIds = Array.isArray(row.sourceModuleIds) ? row.sourceModuleIds : [];
+
+        if (sourceModIds.length > 0) {
+          for (const mId of sourceModIds) {
+            poolCount += modCountsMap.get(mId) || 0;
           }
+        } else if (sourceTopicId) {
+          poolCount = topicCountsMap.get(sourceTopicId) || 0;
+        }
 
-          return {
-            ...row,
-            sourcePoolSize: poolCount
-          };
-        })
-      );
+        return {
+          ...row,
+          sourcePoolSize: poolCount,
+        };
+      });
 
       res.json({ success: true, revisionModules: modulesWithPool });
     } catch (err) {
@@ -170,6 +216,14 @@ class RevisionController {
         ]
       );
 
+      broadcastEntityEvent({
+        entity: "revision",
+        action: id ? "updated" : "created",
+        id: rmId,
+        platform,
+        branchId: branchId || null,
+        data: { id: rmId, title, platform, branchId: branchId || null, isActive: active }
+      });
       res.json({ success: true, message: "Revision module saved successfully.", id: rmId });
     } catch (err) {
       console.error("saveAdminRevisionModule error:", err);
@@ -185,6 +239,13 @@ class RevisionController {
       if (existing.rows.length > 0) existingPlatform = existing.rows[0].platform;
       validateContentManagerPlatformAccess(req.user, null, existingPlatform);
       await pool.query("DELETE FROM revision_modules WHERE id = $1", [id]);
+      broadcastEntityEvent({
+        entity: "revision",
+        action: "deleted",
+        id,
+        platform: "both",
+        data: { id }
+      });
       res.json({ success: true, message: "Revision module deleted." });
     } catch (err) {
       console.error("deleteAdminRevisionModule error:", err);

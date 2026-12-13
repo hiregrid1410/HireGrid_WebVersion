@@ -39,6 +39,7 @@ class _AppTextFieldState extends State<AppTextField> {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -46,7 +47,7 @@ class _AppTextFieldState extends State<AppTextField> {
           Text(
             widget.label!,
             style: AppTextStyles.bodySm.copyWith(
-              color: AppColors.textSecondary,
+              color: isDark ? const Color(0xFFD1D5DB) : context.textSecondary,
               fontWeight: FontWeight.w500,
             ),
           ),
@@ -60,7 +61,9 @@ class _AppTextFieldState extends State<AppTextField> {
           readOnly: widget.readOnly,
           onTap: widget.onTap,
           maxLines: widget.maxLines,
-          style: AppTextStyles.bodyMd.copyWith(color: AppColors.textPrimary),
+          style: AppTextStyles.bodyMd.copyWith(
+            color: isDark ? const Color(0xFFF9FAFB) : context.textPrimary,
+          ),
           decoration: InputDecoration(
             hintText: widget.hintText,
             prefixIcon: widget.prefixIcon,

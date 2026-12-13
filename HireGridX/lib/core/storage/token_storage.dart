@@ -1,6 +1,5 @@
 import 'dart:convert';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import '../../data/models/user_model.dart';
 
 class TokenStorage {
   static const _storage = FlutterSecureStorage(

@@ -1,8 +1,6 @@
 import 'dart:convert';
-import 'package:dio/dio.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../core/network/dio_client.dart';
-import '../../core/network/api_failure.dart';
 import '../../core/device/device_info_service.dart';
 import '../../core/storage/token_storage.dart';
 import '../models/user_model.dart';
@@ -13,6 +11,7 @@ import '../models/mission_model.dart';
 import '../models/plan_model.dart';
 import '../models/device_model.dart';
 import '../models/revision_model.dart';
+import '../models/news_model.dart';
 import '../repositories/app_repositories.dart';
 
 // =========================================================
@@ -1209,4 +1208,63 @@ class HttpRevisionRepository implements RevisionRepository {
     }
   }
 }
+
+// =========================================================
+// 9. NEWS REPOSITORY (HTTP + CACHE)
+// =========================================================
+class HttpNewsRepository implements NewsRepository {
+  final DioClient _client;
+  static const String _cacheKey = 'content_cache_news_posts_app_v1';
+  static const Duration _cacheTtl = Duration(minutes: 5);
+
+  List<NewsPostModel>? _memoryCache;
+  DateTime? _lastFetchTime;
+
+  HttpNewsRepository(this._client);
+
+  @override
+  Future<List<NewsPostModel>> getPublishedNews({bool forceRefresh = false}) async {
+    // 1. In-memory fast return
+    if (!forceRefresh && _memoryCache != null && _lastFetchTime != null) {
+      if (DateTime.now().difference(_lastFetchTime!) < _cacheTtl) {
+        return _memoryCache!;
+      }
+    }
+
+    final prefs = await SharedPreferences.getInstance();
+
+    try {
+      final res = await _client.deduplicatedGet('/news/published?limit=10');
+      if (res.data['news'] is List) {
+        final list = res.data['news'] as List;
+        final news = list
+            .map((item) => NewsPostModel.fromJson(item as Map<String, dynamic>))
+            .where((item) => item.status == 'published' && (item.platform == 'app' || item.platform == 'both'))
+            .toList();
+
+        await prefs.setString(_cacheKey, jsonEncode(news.map((n) => n.toJson()).toList()));
+        _memoryCache = news;
+        _lastFetchTime = DateTime.now();
+        return news;
+      }
+    } catch (_) {
+      if (_memoryCache != null) return _memoryCache!;
+
+      final cachedStr = prefs.getString(_cacheKey);
+      if (cachedStr != null) {
+        try {
+          final list = jsonDecode(cachedStr) as List;
+          final news = list
+              .map((item) => NewsPostModel.fromJson(item as Map<String, dynamic>))
+              .toList();
+          _memoryCache = news;
+          return news;
+        } catch (_) {}
+      }
+    }
+
+    return _memoryCache ?? [];
+  }
+}
+
 

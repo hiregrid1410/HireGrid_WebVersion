@@ -108,7 +108,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 trailing: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text('English', style: AppTextStyles.bodySm.copyWith(color: AppColors.textSecondary)),
+                    Text('English', style: AppTextStyles.bodySm.copyWith(color: context.textSecondary)),
                     const SizedBox(width: 4),
                     const Icon(Icons.chevron_right_rounded, color: AppColors.textMuted, size: 20),
                   ],

@@ -94,7 +94,7 @@ class _BranchSelectionScreenState extends ConsumerState<BranchSelectionScreen> {
                     Expanded(
                       child: Text(
                         'Switching your branch updates the subjects & modules displayed on My Learning.',
-                        style: AppTextStyles.bodySm.copyWith(color: AppColors.textPrimary),
+                        style: AppTextStyles.bodySm.copyWith(color: context.textPrimary),
                       ),
                     ),
                   ],
@@ -127,10 +127,10 @@ class _BranchSelectionScreenState extends ConsumerState<BranchSelectionScreen> {
 
                       return Container(
                         decoration: BoxDecoration(
-                          color: isSelected ? AppColors.primaryGreen.withOpacity(0.08) : AppColors.surfaceCard,
+                          color: isSelected ? AppColors.primaryGreen.withOpacity(0.08) : context.cardColor,
                           borderRadius: BorderRadius.circular(16),
                           border: Border.all(
-                            color: isSelected ? AppColors.primaryGreen : AppColors.borderSubtle,
+                            color: isSelected ? AppColors.primaryGreen : context.borderColor,
                             width: isSelected ? 1.5 : 1,
                           ),
                         ),
@@ -153,12 +153,12 @@ class _BranchSelectionScreenState extends ConsumerState<BranchSelectionScreen> {
                                     decoration: BoxDecoration(
                                       color: isSelected
                                           ? AppColors.primaryGreen.withOpacity(0.15)
-                                          : AppColors.surfaceInput,
+                                          : context.inputColor,
                                       borderRadius: BorderRadius.circular(12),
                                     ),
                                     child: Icon(
                                       _getBranchIcon(branch.iconName),
-                                      color: isSelected ? AppColors.primaryGreen : AppColors.textSecondary,
+                                      color: isSelected ? AppColors.primaryGreen : context.textSecondary,
                                       size: 22,
                                     ),
                                   ),
@@ -168,7 +168,7 @@ class _BranchSelectionScreenState extends ConsumerState<BranchSelectionScreen> {
                                       branch.name,
                                       style: AppTextStyles.bodyMd.copyWith(
                                         fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-                                        color: isSelected ? AppColors.textPrimary : AppColors.textSecondary,
+                                        color: isSelected ? context.textPrimary : context.textSecondary,
                                       ),
                                     ),
                                   ),
@@ -224,7 +224,7 @@ class _BranchSelectionScreenState extends ConsumerState<BranchSelectionScreen> {
                                 Text(
                                   'Right Branch',
                                   style: AppTextStyles.h3.copyWith(
-                                    color: AppColors.textPrimary,
+                                    color: context.textPrimary,
                                     fontWeight: FontWeight.w700,
                                   ),
                                 ),

@@ -40,16 +40,16 @@ class PaymentStatusScreen extends StatelessWidget {
               Text(
                 'Your payment screenshot and transaction details are being verified by our team. Access will be unlocked shortly (usually within 15–30 mins).',
                 textAlign: TextAlign.center,
-                style: AppTextStyles.bodyMd.copyWith(color: AppColors.textSecondary, height: 1.5),
+                style: AppTextStyles.bodyMd.copyWith(color: context.textSecondary, height: 1.5),
               ),
               const SizedBox(height: 28),
 
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: AppColors.surfaceCard,
+                  color: context.cardColor,
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: AppColors.borderSubtle),
+                  border: Border.all(color: context.borderColor),
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,

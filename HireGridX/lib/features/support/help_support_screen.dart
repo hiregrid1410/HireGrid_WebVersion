@@ -64,7 +64,7 @@ class HelpSupportScreen extends StatelessWidget {
                 width: double.infinity,
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
-                  gradient: AppColors.cardGradient,
+                  color: context.cardColor,
                   borderRadius: BorderRadius.circular(18),
                   border: Border.all(color: AppColors.primaryGreen.withOpacity(0.3)),
                 ),
@@ -87,7 +87,7 @@ class HelpSupportScreen extends StatelessWidget {
                     Text(
                       'We\'re here for you 24/7 for technical & test queries.',
                       textAlign: TextAlign.center,
-                      style: AppTextStyles.bodySm.copyWith(color: AppColors.textSecondary),
+                      style: AppTextStyles.bodySm.copyWith(color: context.textSecondary),
                     ),
                     const SizedBox(height: 16),
                     PrimaryButton(
@@ -109,7 +109,7 @@ class HelpSupportScreen extends StatelessWidget {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: AppColors.surfaceCardElevated,
+      backgroundColor: context.cardColorElevated,
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
       builder: (context) {
         return DraggableScrollableSheet(
@@ -139,12 +139,13 @@ class HelpSupportScreen extends StatelessWidget {
   }
 
   Widget _buildFaqItem(String question, String answer) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      decoration: BoxDecoration(
-        color: AppColors.surfaceCard,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.borderSubtle),
+    return Builder(
+      builder: (context) => Container(
+        margin: const EdgeInsets.only(bottom: 12),
+        decoration: BoxDecoration(
+          color: context.cardColor,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: context.borderColor),
       ),
       child: ExpansionTile(
         title: Text(question, style: AppTextStyles.bodyMd.copyWith(fontWeight: FontWeight.w600, color: AppColors.textPrimary)),
@@ -152,8 +153,9 @@ class HelpSupportScreen extends StatelessWidget {
         collapsedIconColor: AppColors.textMuted,
         childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
         children: [
-          Text(answer, style: AppTextStyles.bodySm.copyWith(color: AppColors.textSecondary, height: 1.5)),
+          Text(answer, style: AppTextStyles.bodySm.copyWith(color: context.textSecondary, height: 1.5)),
         ],
+      ),
       ),
     );
   }

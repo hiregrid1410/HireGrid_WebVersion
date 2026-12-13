@@ -94,25 +94,25 @@ class _SendFeedbackScreenState extends ConsumerState<SendFeedbackScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Feedback Category', style: AppTextStyles.bodySm.copyWith(color: AppColors.textSecondary)),
+              Text('Feedback Category', style: AppTextStyles.bodySm.copyWith(color: context.textSecondary)),
               const SizedBox(height: 8),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 decoration: BoxDecoration(
-                  color: AppColors.surfaceInput,
+                  color: context.inputColor,
                   borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: AppColors.borderSubtle),
+                  border: Border.all(color: context.borderColor),
                 ),
                 child: DropdownButtonHideUnderline(
                   child: DropdownButton<String>(
                     value: _category,
                     isExpanded: true,
-                    dropdownColor: AppColors.surfaceCardElevated,
+                    dropdownColor: context.cardColorElevated,
                     icon: const Icon(Icons.keyboard_arrow_down_rounded, color: AppColors.textMuted),
                     items: _categories.map((c) {
                       return DropdownMenuItem(
                         value: c,
-                        child: Text(c, style: AppTextStyles.bodyMd.copyWith(color: AppColors.textPrimary)),
+                        child: Text(c, style: AppTextStyles.bodyMd.copyWith(color: context.textPrimary)),
                       );
                     }).toList(),
                     onChanged: (val) {
@@ -140,10 +140,10 @@ class _SendFeedbackScreenState extends ConsumerState<SendFeedbackScreen> {
                 child: Container(
                   padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
                   decoration: BoxDecoration(
-                    color: _isScreenshotAttached ? AppColors.primaryGreen.withOpacity(0.08) : AppColors.surfaceCard,
+                    color: _isScreenshotAttached ? AppColors.primaryGreen.withOpacity(0.08) : context.cardColor,
                     borderRadius: BorderRadius.circular(14),
                     border: Border.all(
-                      color: _isScreenshotAttached ? AppColors.primaryGreen : AppColors.borderSubtle,
+                      color: _isScreenshotAttached ? AppColors.primaryGreen : context.borderColor,
                     ),
                   ),
                   child: Row(
@@ -158,7 +158,7 @@ class _SendFeedbackScreenState extends ConsumerState<SendFeedbackScreen> {
                       Text(
                         _isScreenshotAttached ? 'Screenshot Attached' : 'Attach Screenshot (Optional)',
                         style: AppTextStyles.bodySm.copyWith(
-                          color: _isScreenshotAttached ? AppColors.primaryGreen : AppColors.textSecondary,
+                          color: _isScreenshotAttached ? AppColors.primaryGreen : context.textSecondary,
                           fontWeight: FontWeight.w600,
                         ),
                       ),

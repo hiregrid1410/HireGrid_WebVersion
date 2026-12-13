@@ -31,8 +31,8 @@ class PlansScreen extends ConsumerWidget {
                 width: double.infinity,
                 padding: const EdgeInsets.all(18),
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [AppColors.paleMint, AppColors.warmCream],
+                  gradient: LinearGradient(
+                    colors: [AppColors.paleMint, context.bgColor],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                   ),
@@ -91,9 +91,9 @@ class PlansScreen extends ConsumerWidget {
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: AppColors.surfaceCard,
+                  color: context.cardColor,
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: AppColors.borderSubtle),
+                  border: Border.all(color: context.borderColor),
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -117,10 +117,10 @@ class PlansScreen extends ConsumerWidget {
 
     return Container(
       decoration: BoxDecoration(
-        color: AppColors.surfaceCard,
+        color: context.cardColor,
         borderRadius: BorderRadius.circular(18),
         border: Border.all(
-          color: isPopular ? AppColors.accentYellow : AppColors.borderSubtle,
+          color: isPopular ? AppColors.accentYellow : context.borderColor,
           width: isPopular ? 1.5 : 1,
         ),
         boxShadow: isPopular
@@ -181,7 +181,7 @@ class PlansScreen extends ConsumerWidget {
                         Expanded(
                           child: Text(
                             feat,
-                            style: AppTextStyles.bodySm.copyWith(color: AppColors.textPrimary),
+                            style: AppTextStyles.bodySm.copyWith(color: context.textPrimary),
                           ),
                         ),
                       ],

@@ -50,20 +50,8 @@ class NotificationPermissionService {
       if (!shouldPrompt) return false;
     }
 
-    if (!context.mounted) return false;
-
-    final granted = await showModalBottomSheet<bool>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (ctx) => _NotificationPermissionBottomSheet(),
-    );
-
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setBool(_prefKeyAsked, true);
-    await prefs.setInt(_prefKeyLastPromptTime, DateTime.now().millisecondsSinceEpoch);
-
-    return granted ?? false;
+    // Directly trigger native OS notification permission dialog without custom bottom sheet
+    return await requestDirectly();
   }
 }
 

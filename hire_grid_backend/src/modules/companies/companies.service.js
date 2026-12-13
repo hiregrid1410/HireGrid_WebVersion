@@ -5,6 +5,7 @@ const { getUserBranchId, dbCache } = require("../../services/accessChecker.servi
 const cacheService = require("../../services/cache.service");
 const { ApiError } = require("../../utils/ApiError");
 const { isValidPlatform } = require("../../utils/platformHelper");
+const { broadcastEntityEvent } = require("../../services/realtime.service");
 
 class CompaniesService {
   async getCompanies(query, user, platform = null) {
@@ -138,6 +139,13 @@ class CompaniesService {
     );
     dbCache.clear();
     cacheService.invalidatePattern("companies");
+    broadcastEntityEvent({
+      entity: "company",
+      action: id ? "updated" : "created",
+      id: compId,
+      platform,
+      data: { id: compId, name, platform, publicationStatus: publicationStatus || "PUBLISHED" }
+    });
     return { success: true };
   }
 
@@ -145,6 +153,13 @@ class CompaniesService {
     await pool.query("DELETE FROM companies WHERE id = $1", [id]);
     dbCache.clear();
     cacheService.invalidatePattern("companies");
+    broadcastEntityEvent({
+      entity: "company",
+      action: "deleted",
+      id,
+      platform: "both",
+      data: { id }
+    });
     return { success: true };
   }
 
@@ -184,11 +199,25 @@ class CompaniesService {
            platform = EXCLUDED.platform`,
       [examId, title, description || null, publicationStatus || 'PUBLISHED', platform]
     );
+    broadcastEntityEvent({
+      entity: "exam",
+      action: id ? "updated" : "created",
+      id: examId,
+      platform,
+      data: { id: examId, title, platform, publicationStatus: publicationStatus || "PUBLISHED" }
+    });
     return { success: true };
   }
 
   async deleteExam(id) {
     await pool.query("DELETE FROM exams WHERE id = $1", [id]);
+    broadcastEntityEvent({
+      entity: "exam",
+      action: "deleted",
+      id,
+      platform: "both",
+      data: { id }
+    });
     return { success: true };
   }
 
@@ -307,12 +336,26 @@ class CompaniesService {
       ]
     );
     cacheService.invalidatePattern("hierarchy_nodes");
+    broadcastEntityEvent({
+      entity: "hierarchy",
+      action: id ? "updated" : "created",
+      id: nodeId,
+      platform,
+      data: { id: nodeId, name, type, parentId: parentId || null, platform }
+    });
     return { success: true };
   }
 
   async deleteHierarchyNode(id) {
     await pool.query("DELETE FROM hierarchy_nodes WHERE id = $1", [id]);
     cacheService.invalidatePattern("hierarchy_nodes");
+    broadcastEntityEvent({
+      entity: "hierarchy",
+      action: "deleted",
+      id,
+      platform: "both",
+      data: { id }
+    });
     return { success: true };
   }
 }

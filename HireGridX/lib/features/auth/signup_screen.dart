@@ -74,7 +74,13 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
 
       if (mounted) {
         setState(() => _isLoading = false);
-        context.push('/otp-verify?email=$email');
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Account created successfully! Please login.', style: AppTextStyles.bodySm),
+            backgroundColor: AppColors.primaryGreen,
+          ),
+        );
+        context.go('/login');
       }
     } catch (e) {
       if (mounted) {
@@ -92,29 +98,66 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_rounded, size: 20),
-          onPressed: () => context.pop(),
-        ),
-      ),
+      backgroundColor: AppColors.primaryGreen,
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Title
-              Text(
-                'Create Your Account',
-                style: AppTextStyles.displayLg,
-              ).animate().fadeIn().slideY(begin: 0.1, end: 0),
-              const SizedBox(height: 6),
-              Text(
-                'Join HireGridX and start preparing for your dream company',
-                style: AppTextStyles.bodyMd,
-              ).animate().fadeIn(delay: 100.ms),
-              const SizedBox(height: 24),
+        bottom: false,
+        child: Column(
+          children: [
+            // Top Forest Green Brand Header (Billify-inspired)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 24, 24),
+              child: Column(
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      IconButton(
+                        icon: const Icon(Icons.arrow_back_ios_rounded, color: Colors.white, size: 20),
+                        onPressed: () => context.pop(),
+                      ),
+                      IconButton(
+                        tooltip: ref.watch(themeModeProvider) == ThemeMode.dark ? 'Light Mode' : 'Dark Mode',
+                        icon: Icon(
+                          ref.watch(themeModeProvider) == ThemeMode.dark
+                              ? Icons.light_mode_rounded
+                              : Icons.dark_mode_rounded,
+                          color: Colors.white,
+                        ),
+                        onPressed: () => ref.read(themeModeProvider.notifier).toggleTheme(),
+                      ),
+                    ],
+                  ),
+                  Text(
+                    'Create Account',
+                    style: AppTextStyles.displayLg.copyWith(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ).animate().fadeIn(),
+                  const SizedBox(height: 6),
+                  Text(
+                    'Join HireGridX and start preparing',
+                    style: AppTextStyles.bodyMd.copyWith(
+                      color: Colors.white.withValues(alpha: 0.85),
+                    ),
+                  ).animate().fadeIn(delay: 100.ms),
+                ],
+              ),
+            ),
+
+            // Bottom Rounded Form Sheet (Adapts to Light/Dark Theme)
+            Expanded(
+              child: Container(
+                width: double.infinity,
+                decoration: BoxDecoration(
+                  color: Theme.of(context).scaffoldBackgroundColor,
+                  borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
+                ),
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.fromLTRB(24, 28, 24, 24),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
 
               // Fields
               AppTextField(
@@ -147,25 +190,25 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Branch', style: AppTextStyles.bodySm.copyWith(color: AppColors.textSecondary)),
+                  Text('Branch', style: AppTextStyles.bodySm.copyWith(color: context.textSecondary)),
                   const SizedBox(height: 8),
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 16),
                     decoration: BoxDecoration(
-                      color: AppColors.surfaceInput,
+                      color: context.inputColor,
                       borderRadius: BorderRadius.circular(14),
-                      border: Border.all(color: AppColors.borderSubtle),
+                      border: Border.all(color: context.borderColor),
                     ),
                     child: DropdownButtonHideUnderline(
                       child: DropdownButton<String>(
                         value: _selectedBranch,
                         isExpanded: true,
-                        dropdownColor: AppColors.surfaceCardElevated,
+                        dropdownColor: context.cardColorElevated,
                         icon: const Icon(Icons.keyboard_arrow_down_rounded, color: AppColors.textMuted),
                         items: _branches.map((b) {
                           return DropdownMenuItem(
                             value: b,
-                            child: Text(b, style: AppTextStyles.bodyMd.copyWith(color: AppColors.textPrimary)),
+                            child: Text(b, style: AppTextStyles.bodyMd.copyWith(color: context.textPrimary)),
                           );
                         }).toList(),
                         onChanged: (val) {
@@ -182,25 +225,25 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Semester', style: AppTextStyles.bodySm.copyWith(color: AppColors.textSecondary)),
+                  Text('Semester', style: AppTextStyles.bodySm.copyWith(color: context.textSecondary)),
                   const SizedBox(height: 8),
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 16),
                     decoration: BoxDecoration(
-                      color: AppColors.surfaceInput,
+                      color: context.inputColor,
                       borderRadius: BorderRadius.circular(14),
-                      border: Border.all(color: AppColors.borderSubtle),
+                      border: Border.all(color: context.borderColor),
                     ),
                     child: DropdownButtonHideUnderline(
                       child: DropdownButton<String>(
                         value: _selectedSemester,
                         isExpanded: true,
-                        dropdownColor: AppColors.surfaceCardElevated,
+                        dropdownColor: context.cardColorElevated,
                         icon: const Icon(Icons.keyboard_arrow_down_rounded, color: AppColors.textMuted),
                         items: _semesters.map((s) {
                           return DropdownMenuItem(
                             value: s,
-                            child: Text(s, style: AppTextStyles.bodyMd.copyWith(color: AppColors.textPrimary)),
+                            child: Text(s, style: AppTextStyles.bodyMd.copyWith(color: context.textPrimary)),
                           );
                         }).toList(),
                         onChanged: (val) {
@@ -247,10 +290,11 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
 
               // CTA
               PrimaryButton(
+                key: ValueKey(Theme.of(context).brightness),
                 text: 'Sign Up',
                 isLoading: _isLoading,
                 onPressed: _agreedToTerms ? _handleSignUp : null,
-              ).animate().fadeIn(delay: 450.ms),
+              ),
               const SizedBox(height: 24),
 
               // Footer Login Link
@@ -275,6 +319,10 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
               const SizedBox(height: 20),
             ],
           ),
+        ),
+      ),
+            ),
+          ],
         ),
       ),
     );

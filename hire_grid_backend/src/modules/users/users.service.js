@@ -2,6 +2,7 @@ const crypto = require("crypto");
 const { pool } = require("../../database/connection");
 const usersRepo = require("./users.repository");
 const { ApiError } = require("../../utils/ApiError");
+const { broadcastEntityEvent } = require("../../services/realtime.service");
 
 class UsersService {
   async getUsers(query) {
@@ -139,6 +140,14 @@ class UsersService {
     if (!devReq) {
       throw new ApiError(404, "Device request not found");
     }
+    broadcastEntityEvent({
+      entity: "device",
+      action: status === "approved" ? "approved" : "rejected",
+      id,
+      platform: "app",
+      targetUserId: devReq.user_id,
+      data: { id, status, userId: devReq.user_id, deviceId: devReq.device_id }
+    });
     return { success: true };
   }
 }

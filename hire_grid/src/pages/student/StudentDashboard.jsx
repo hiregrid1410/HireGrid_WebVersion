@@ -89,7 +89,16 @@ export default function StudentDashboard() {
       }
     };
   }, []);
-  const user = location.state?.user || {
+  const savedUser = useMemo(() => {
+    try {
+      const str = localStorage.getItem("user");
+      return str ? JSON.parse(str) : null;
+    } catch {
+      return null;
+    }
+  }, []);
+
+  const user = location.state?.user || savedUser || {
     email: auth.currentUser?.email || "",
     name: auth.currentUser?.displayName || "",
     role: "student",
@@ -285,16 +294,14 @@ export default function StudentDashboard() {
 
   useEffect(() => {
     if (location.pathname === "/placement-mission") {
-      setActiveTab("placement-mission");
+      setActiveTab((prev) => (prev !== "placement-mission" ? "placement-mission" : prev));
       setActiveModule(null);
       setActiveMasterModule(null);
       setActiveCompany(null);
       setActiveExam(null);
       setPurchaseItem(null);
     } else if (location.pathname === "/student-dashboard") {
-      if (activeTab === "placement-mission") {
-        setActiveTab("dashboard");
-      }
+      setActiveTab((prev) => (prev === "placement-mission" ? "dashboard" : prev));
     }
   }, [location.pathname]);
 

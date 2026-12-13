@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/text_styles.dart';
-import '../../shared/widgets/stat_widgets.dart';
 import '../../shared/widgets/utility_widgets.dart';
 import '../../providers/app_providers.dart';
 
@@ -16,7 +15,7 @@ class ProfileScreen extends ConsumerWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        backgroundColor: AppColors.surfaceWhite,
+        backgroundColor: context.cardColor,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
         title: Text('Log Out?', style: AppTextStyles.h2),
         content: Text('Are you sure you want to log out of HireGridX?', style: AppTextStyles.bodyMd),
@@ -55,10 +54,10 @@ class ProfileScreen extends ConsumerWidget {
       enableWatermark: false,
       child: Scaffold(
       appBar: AppBar(
-        title: const Text('Operator Profile'),
+        title: Text('Operator Profile', style: AppTextStyles.h3.copyWith(color: context.textPrimary)),
         actions: [
           IconButton(
-            icon: const Icon(Icons.edit_note_rounded, size: 26, color: AppColors.primaryGreen),
+            icon: Icon(Icons.edit_note_rounded, size: 26, color: context.primaryGreen),
             onPressed: () => context.push('/profile/edit'),
           ),
         ],
@@ -66,7 +65,7 @@ class ProfileScreen extends ConsumerWidget {
       body: SafeArea(
         child: RefreshIndicator(
           color: AppColors.primaryGreen,
-          backgroundColor: AppColors.surfaceWhite,
+          backgroundColor: context.cardColor,
           onRefresh: () async {
             ref.refresh(currentUserProvider);
           },
@@ -90,9 +89,9 @@ class ProfileScreen extends ConsumerWidget {
                       width: double.infinity,
                       padding: const EdgeInsets.all(20),
                       decoration: BoxDecoration(
-                        gradient: AppColors.cardGradient,
+                        color: context.cardColor,
                         borderRadius: BorderRadius.circular(18),
-                        border: Border.all(color: AppColors.borderSubtle),
+                        border: Border.all(color: context.borderColor),
                       ),
                       child: Column(
                         children: [
@@ -111,7 +110,7 @@ class ProfileScreen extends ConsumerWidget {
                           const SizedBox(height: 12),
                           Text(name, style: AppTextStyles.h2),
                           const SizedBox(height: 2),
-                          Text(email, style: AppTextStyles.bodySm.copyWith(color: AppColors.textSecondary)),
+                          Text(email, style: AppTextStyles.bodySm.copyWith(color: context.textSecondary)),
                           const SizedBox(height: 10),
                           Wrap(
                             alignment: WrapAlignment.center,
@@ -133,12 +132,12 @@ class ProfileScreen extends ConsumerWidget {
                               Container(
                                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                                 decoration: BoxDecoration(
-                                  color: AppColors.surfaceInput,
+                                  color: context.inputColor,
                                   borderRadius: BorderRadius.circular(999),
                                 ),
                                 child: Text(
                                   '$branch • $sem',
-                                  style: AppTextStyles.label.copyWith(color: AppColors.textSecondary),
+                                  style: AppTextStyles.label.copyWith(color: context.textSecondary),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                 ),
@@ -172,9 +171,9 @@ class ProfileScreen extends ConsumerWidget {
                           child: Container(
                             padding: const EdgeInsets.all(14),
                             decoration: BoxDecoration(
-                              color: AppColors.surfaceCard,
+                              color: context.cardColor,
                               borderRadius: BorderRadius.circular(16),
-                              border: Border.all(color: AppColors.borderSubtle),
+                              border: Border.all(color: context.borderColor),
                             ),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -197,9 +196,9 @@ class ProfileScreen extends ConsumerWidget {
                           child: Container(
                             padding: const EdgeInsets.all(14),
                             decoration: BoxDecoration(
-                              color: AppColors.surfaceCard,
+                              color: context.cardColor,
                               borderRadius: BorderRadius.circular(16),
-                              border: Border.all(color: AppColors.borderSubtle),
+                              border: Border.all(color: context.borderColor),
                             ),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -243,18 +242,18 @@ class ProfileScreen extends ConsumerWidget {
                     return Container(
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
-                        color: AppColors.surfaceCard,
+                        color: context.cardColor,
                         borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: AppColors.borderSubtle),
+                        border: Border.all(color: context.borderColor),
                       ),
                       child: Column(
                         children: [
                           _buildSummaryRow('Practice Modules Completed', '$modulesCompleted / 27'),
-                          const Divider(height: 18, color: AppColors.borderSubtle),
+                          Divider(height: 18, color: context.borderColor),
                           _buildSummaryRow('Average Accuracy Score', '${avgScore.toStringAsFixed(0)}%'),
-                          const Divider(height: 18, color: AppColors.borderSubtle),
+                          Divider(height: 18, color: context.borderColor),
                           _buildSummaryRow('Rank Level Medal', medal),
-                          const Divider(height: 18, color: AppColors.borderSubtle),
+                          Divider(height: 18, color: context.borderColor),
                           _buildSummaryRow('Plan Subscription', plan, valueColor: user?.planStatus == 'premium' ? AppColors.accentYellow : AppColors.primaryGreen),
                         ],
                       ),
@@ -362,17 +361,18 @@ class ProfileScreen extends ConsumerWidget {
     required VoidCallback onTap,
     String? badgeText,
   }) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
+    return Builder(
+      builder: (context) => Padding(
+        padding: const EdgeInsets.only(bottom: 10),
       child: InkWell(
         borderRadius: BorderRadius.circular(14),
         onTap: onTap,
         child: Container(
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
-            color: AppColors.surfaceCard,
+            color: context.cardColor,
             borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: AppColors.borderSubtle),
+            border: Border.all(color: context.borderColor),
           ),
           child: Row(
             children: [
@@ -420,7 +420,7 @@ class ProfileScreen extends ConsumerWidget {
                       ],
                     ),
                     const SizedBox(height: 2),
-                    Text(subtitle, style: AppTextStyles.bodySm.copyWith(color: AppColors.textSecondary, fontSize: 11)),
+                    Text(subtitle, style: AppTextStyles.bodySm.copyWith(color: context.textSecondary, fontSize: 11)),
                   ],
                 ),
               ),
@@ -428,6 +428,7 @@ class ProfileScreen extends ConsumerWidget {
             ],
           ),
         ),
+      ),
       ),
     );
   }

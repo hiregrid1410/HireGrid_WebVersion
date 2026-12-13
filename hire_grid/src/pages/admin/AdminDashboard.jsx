@@ -24,7 +24,8 @@ import {
   Building2,
   X,
   User,
-  SlidersHorizontal
+  SlidersHorizontal,
+  Newspaper
 } from "lucide-react";
 import React, { useState, useEffect, lazy, Suspense } from "react";
 import { AdminOverviewTab } from "../../components/admin/AdminOverviewTab";
@@ -47,6 +48,7 @@ const AdminExamsTab = lazy(() => import("../../components/admin/AdminExamsTab").
 const HierarchyBuilder = lazy(() => import("../../components/admin/HierarchyBuilder").then(m => ({ default: m.HierarchyBuilder })));
 const AdminSystemHealthTab = lazy(() => import("../../components/admin/AdminSystemHealthTab").then(m => ({ default: m.AdminSystemHealthTab })));
 const AdminMaintenanceTab = lazy(() => import("../../components/admin/AdminMaintenanceTab").then(m => ({ default: m.AdminMaintenanceTab })));
+const AdminNewsTab = lazy(() => import("../../components/admin/AdminNewsTab"));
 
 export default function AdminDashboard() {
   const location = useLocation();
@@ -194,6 +196,13 @@ export default function AdminDashboard() {
                 label="Device Requests"
                 active={activeWorkspace === "operations" && activeSubTab === "device_access"}
                 onClick={() => setView("operations", "device_access")}
+                isOpen={sidebarOpen}
+              />
+              <SidebarItem
+                icon={<Newspaper />}
+                label="News (App Only)"
+                active={activeWorkspace === "content" && activeSubTab === "news"}
+                onClick={() => setView("content", "news")}
                 isOpen={sidebarOpen}
               />
               <SidebarItem
@@ -469,6 +478,9 @@ export default function AdminDashboard() {
                 )}
                 {activeWorkspace === "content" && activeSubTab === "plans" && (
                   <AdminPlansTab userName={userName} />
+                )}
+                {activeWorkspace === "content" && activeSubTab === "news" && (
+                  <AdminNewsTab isContentManager={false} userName={userName} />
                 )}
                 {activeWorkspace === "placement" && activeSubTab === "placement_mission" && (
                   <AdminPlacementMissionTab userName={userName} />

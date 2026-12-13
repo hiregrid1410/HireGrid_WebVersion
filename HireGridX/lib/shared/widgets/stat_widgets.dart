@@ -24,9 +24,9 @@ class StatChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
-        color: backgroundColor ?? AppColors.surfaceCard,
+        color: backgroundColor ?? context.cardColor,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.borderSubtle),
+        border: Border.all(color: context.borderColor),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -75,12 +75,15 @@ class StatCardMini extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
       decoration: BoxDecoration(
-        color: AppColors.surfaceCard,
+        color: isDark ? const Color(0xFF1F2937) : context.cardColor,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.borderSubtle),
+        border: Border.all(
+          color: isDark ? const Color(0xFF374151) : context.borderColor,
+        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -119,6 +122,7 @@ class StatCardMini extends StatelessWidget {
             style: AppTextStyles.h2.copyWith(
               fontWeight: FontWeight.w800,
               fontSize: 17,
+              color: isDark ? const Color(0xFFF9FAFB) : context.textPrimary,
             ),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
@@ -127,7 +131,7 @@ class StatCardMini extends StatelessWidget {
           Text(
             title,
             style: AppTextStyles.label.copyWith(
-              color: AppColors.textSecondary,
+              color: context.textSecondary,
               fontSize: 10,
               fontWeight: FontWeight.w600,
             ),
@@ -273,9 +277,9 @@ class YourProgressCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: AppColors.surfaceCard,
+        color: context.cardColor,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppColors.borderSubtle),
+        border: Border.all(color: context.borderColor),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -322,7 +326,7 @@ class YourProgressCard extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       '$completedModules / $totalModules Modules Completed',
-                      style: AppTextStyles.bodySm.copyWith(color: AppColors.textSecondary),
+                      style: AppTextStyles.bodySm.copyWith(color: context.textSecondary),
                     ),
                   ],
                 ),
@@ -330,14 +334,14 @@ class YourProgressCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 18),
-          const Divider(color: AppColors.borderSubtle, height: 1),
+          Divider(color: context.borderColor, height: 1),
           const SizedBox(height: 14),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
                 'XP Progress',
-                style: AppTextStyles.label.copyWith(color: AppColors.textSecondary, fontSize: 11),
+                style: AppTextStyles.label.copyWith(color: context.textSecondary, fontSize: 11),
               ),
               Text(
                 '$xpInLevel / $maxXpLevel XP to $nextMedalTier',
@@ -386,7 +390,7 @@ class LockedContentCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        color: AppColors.surfaceCard,
+        color: context.cardColor,
         borderRadius: BorderRadius.circular(18),
         border: Border.all(color: AppColors.accentYellow.withOpacity(0.3)),
       ),
@@ -416,7 +420,7 @@ class LockedContentCard extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             description,
-            style: AppTextStyles.bodySm.copyWith(color: AppColors.textSecondary),
+            style: AppTextStyles.bodySm.copyWith(color: context.textSecondary),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 20),
@@ -473,15 +477,15 @@ class SectionHeader extends StatelessWidget {
                 Text(
                   actionText!,
                   style: AppTextStyles.bodySm.copyWith(
-                    color: AppColors.primaryGreen,
+                    color: context.primaryGreen,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
                 const SizedBox(width: 4),
-                const Icon(
+                Icon(
                   Icons.arrow_forward_ios_rounded,
                   size: 12,
-                  color: AppColors.primaryGreen,
+                  color: context.primaryGreen,
                 ),
               ],
             ),
@@ -578,12 +582,12 @@ class GradientBannerCard extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         gradient: gradient ??
-            const LinearGradient(
+            LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
               colors: [
-                AppColors.paleMint,
-                AppColors.warmCream,
+                context.activeTabBg,
+                context.bgColor,
               ],
             ),
         borderRadius: BorderRadius.circular(18),
@@ -631,7 +635,7 @@ class GradientBannerCard extends StatelessWidget {
                       const SizedBox(height: 4),
                       Text(
                         subtitle,
-                        style: AppTextStyles.bodySm.copyWith(color: AppColors.textSecondary),
+                        style: AppTextStyles.bodySm.copyWith(color: context.textSecondary),
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                       ),

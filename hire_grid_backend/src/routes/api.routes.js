@@ -161,4 +161,8 @@ router.get("/revisions/start/:topicId", (req, res, next) => revisionController.s
 router.post("/revisions/start/:topicId", (req, res, next) => revisionController.startRevisionTest(req, res, next));
 router.post("/revisions/submit", sensitiveActionRateLimiter, (req, res, next) => revisionController.submitRevisionTest(req, res, next));
 
+// Real-Time SSE Stream Endpoint
+const { handleSseConnection } = require("../services/realtime.service");
+router.get("/realtime/stream", (req, res) => handleSseConnection(req, res));
+
 module.exports = router;

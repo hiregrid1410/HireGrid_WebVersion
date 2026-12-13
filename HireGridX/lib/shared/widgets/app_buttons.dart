@@ -55,7 +55,9 @@ class PrimaryButton extends StatelessWidget {
     final widget = Container(
       height: height ?? 52,
       decoration: BoxDecoration(
-        color: isEnabled ? AppColors.forestGreen : AppColors.lightGrey,
+        color: isLoading
+            ? AppColors.forestGreen.withValues(alpha: 0.75)
+            : (isEnabled ? AppColors.forestGreen : context.borderColor),
         borderRadius: BorderRadius.circular(14),
         boxShadow: isEnabled
             ? [
@@ -114,7 +116,7 @@ class SecondaryButton extends StatelessWidget {
     final widget = Container(
       height: 52,
       decoration: BoxDecoration(
-        color: backgroundColor ?? AppColors.surfaceWhite,
+        color: backgroundColor ?? context.cardColor,
         border: Border.all(
           color: isEnabled ? (borderColor ?? AppColors.softBeigeGrey) : AppColors.lightGrey,
           width: 1,
@@ -173,7 +175,7 @@ class SocialButton extends StatelessWidget {
     return Container(
       height: 52,
       decoration: BoxDecoration(
-        color: AppColors.surfaceWhite,
+        color: context.cardColor,
         border: Border.all(color: AppColors.softBeigeGrey),
         borderRadius: BorderRadius.circular(14),
       ),
@@ -209,7 +211,7 @@ class SocialButton extends StatelessWidget {
                 Text(
                   text,
                   style: AppTextStyles.bodyMd.copyWith(
-                    color: AppColors.textPrimary,
+                    color: context.textPrimary,
                     fontWeight: FontWeight.w600,
                   ),
                 ),

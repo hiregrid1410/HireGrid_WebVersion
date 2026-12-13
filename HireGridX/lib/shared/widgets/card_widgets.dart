@@ -19,9 +19,9 @@ class CompanyCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: AppColors.surfaceCard,
+        color: context.cardColor,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppColors.borderSubtle),
+        border: Border.all(color: context.borderColor),
       ),
       child: Material(
         color: Colors.transparent,
@@ -37,9 +37,9 @@ class CompanyCard extends StatelessWidget {
                   width: 52,
                   height: 52,
                   decoration: BoxDecoration(
-                    color: AppColors.surfaceInput,
+                    color: context.inputColor,
                     borderRadius: BorderRadius.circular(14),
-                    border: Border.all(color: AppColors.borderSubtle),
+                    border: Border.all(color: context.borderColor),
                   ),
                   child: Center(
                     child: Text(
@@ -74,7 +74,7 @@ class CompanyCard extends StatelessWidget {
                       const SizedBox(height: 6),
                       Text(
                         '${company.totalExams} Exams • ${company.totalQuestions}+ Questions',
-                        style: AppTextStyles.bodySm.copyWith(color: AppColors.textSecondary),
+                        style: AppTextStyles.bodySm.copyWith(color: context.textSecondary),
                       ),
                     ],
                   ),
@@ -104,9 +104,9 @@ class ModuleProgressCard extends StatelessWidget {
 
     return Container(
       decoration: BoxDecoration(
-        color: AppColors.surfaceCard,
+        color: context.cardColor,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppColors.borderSubtle),
+        border: Border.all(color: context.borderColor),
       ),
       child: Material(
         color: Colors.transparent,
@@ -147,7 +147,7 @@ class ModuleProgressCard extends StatelessWidget {
                           const SizedBox(height: 2),
                           Text(
                             '${module.totalTests} Tests • ${module.totalQuestions} Qs',
-                            style: AppTextStyles.bodySm.copyWith(color: AppColors.textSecondary),
+                            style: AppTextStyles.bodySm.copyWith(color: context.textSecondary),
                           ),
                         ],
                       ),
@@ -163,7 +163,7 @@ class ModuleProgressCard extends StatelessWidget {
                         borderRadius: BorderRadius.circular(4),
                         child: LinearProgressIndicator(
                           value: module.progress,
-                          backgroundColor: AppColors.surfaceInput,
+                          backgroundColor: context.inputColor,
                           valueColor: const AlwaysStoppedAnimation<Color>(AppColors.primaryGreen),
                           minHeight: 6,
                         ),

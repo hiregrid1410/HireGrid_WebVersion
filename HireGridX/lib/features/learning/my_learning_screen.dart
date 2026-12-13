@@ -119,7 +119,7 @@ class _MyLearningScreenState extends ConsumerState<MyLearningScreen> with Single
             indicatorColor: AppColors.primaryGreen,
             indicatorWeight: 3,
             labelColor: AppColors.primaryGreen,
-            unselectedLabelColor: AppColors.textSecondary,
+            unselectedLabelColor: context.textSecondary,
             labelStyle: AppTextStyles.bodyMd.copyWith(fontWeight: FontWeight.w700),
             unselectedLabelStyle: AppTextStyles.bodyMd,
             tabs: const [
@@ -170,10 +170,10 @@ class _MyLearningScreenState extends ConsumerState<MyLearningScreen> with Single
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-      decoration: const BoxDecoration(
-        color: AppColors.surfaceCardElevated,
+      decoration: BoxDecoration(
+        color: context.cardColorElevated,
         border: Border(
-          bottom: BorderSide(color: AppColors.borderSubtle, width: 1),
+          bottom: BorderSide(color: context.borderColor, width: 1),
         ),
       ),
       child: SingleChildScrollView(
@@ -193,7 +193,7 @@ class _MyLearningScreenState extends ConsumerState<MyLearningScreen> with Single
                     Text(
                       'BRANCHES',
                       style: AppTextStyles.label.copyWith(
-                        color: _selectedBranch == null ? AppColors.primaryGreen : AppColors.textSecondary,
+                        color: _selectedBranch == null ? AppColors.primaryGreen : context.textSecondary,
                         fontWeight: FontWeight.w700,
                         letterSpacing: 0.8,
                       ),
@@ -214,7 +214,7 @@ class _MyLearningScreenState extends ConsumerState<MyLearningScreen> with Single
                   child: Text(
                     _selectedBranch!.name.toUpperCase(),
                     style: AppTextStyles.label.copyWith(
-                      color: _selectedSubject == null ? AppColors.primaryGreen : AppColors.textSecondary,
+                      color: _selectedSubject == null ? AppColors.primaryGreen : context.textSecondary,
                       fontWeight: FontWeight.w700,
                       letterSpacing: 0.8,
                     ),
@@ -234,7 +234,7 @@ class _MyLearningScreenState extends ConsumerState<MyLearningScreen> with Single
                   child: Text(
                     _selectedSubject!.name.toUpperCase(),
                     style: AppTextStyles.label.copyWith(
-                      color: _selectedTopic == null ? AppColors.primaryGreen : AppColors.textSecondary,
+                      color: _selectedTopic == null ? AppColors.primaryGreen : context.textSecondary,
                       fontWeight: FontWeight.w700,
                       letterSpacing: 0.8,
                     ),
@@ -307,9 +307,9 @@ class _MyLearningScreenState extends ConsumerState<MyLearningScreen> with Single
 
             return Container(
               decoration: BoxDecoration(
-                color: AppColors.surfaceCard,
+                color: context.cardColor,
                 borderRadius: BorderRadius.circular(18),
-                border: Border.all(color: AppColors.borderSubtle),
+                border: Border.all(color: context.borderColor),
               ),
               child: Material(
                 color: Colors.transparent,
@@ -355,7 +355,7 @@ class _MyLearningScreenState extends ConsumerState<MyLearningScreen> with Single
                               const SizedBox(height: 4),
                               Text(
                                 'Tap to explore subjects & test modules',
-                                style: AppTextStyles.bodySm.copyWith(color: AppColors.textSecondary),
+                                style: AppTextStyles.bodySm.copyWith(color: context.textSecondary),
                               ),
                             ],
                           ),
@@ -473,9 +473,9 @@ class _MyLearningScreenState extends ConsumerState<MyLearningScreen> with Single
                     child: Container(
                       padding: const EdgeInsets.all(14),
                       decoration: BoxDecoration(
-                        color: AppColors.surfaceCard,
+                        color: context.cardColor,
                         borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: AppColors.borderSubtle),
+                        border: Border.all(color: context.borderColor),
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -502,7 +502,7 @@ class _MyLearningScreenState extends ConsumerState<MyLearningScreen> with Single
                             subject.name,
                             style: AppTextStyles.bodyMd.copyWith(
                               fontWeight: FontWeight.w700,
-                              color: AppColors.textPrimary,
+                              color: context.textPrimary,
                             ),
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
@@ -557,9 +557,9 @@ class _MyLearningScreenState extends ConsumerState<MyLearningScreen> with Single
             final topic = topics[index];
             return Container(
               decoration: BoxDecoration(
-                color: AppColors.surfaceCard,
+                color: context.cardColor,
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: AppColors.borderSubtle),
+                border: Border.all(color: context.borderColor),
               ),
               child: Material(
                 color: Colors.transparent,
@@ -599,7 +599,7 @@ class _MyLearningScreenState extends ConsumerState<MyLearningScreen> with Single
                               const SizedBox(height: 4),
                               Text(
                                 'Tap to open modules & tests',
-                                style: AppTextStyles.bodySm.copyWith(color: AppColors.textSecondary),
+                                style: AppTextStyles.bodySm.copyWith(color: context.textSecondary),
                               ),
                             ],
                           ),
@@ -679,8 +679,8 @@ class _MyLearningScreenState extends ConsumerState<MyLearningScreen> with Single
           Container(
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                colors: [AppColors.paleMint, AppColors.warmCream],
+              gradient: LinearGradient(
+                colors: [AppColors.paleMint, context.bgColor],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
@@ -714,7 +714,7 @@ class _MyLearningScreenState extends ConsumerState<MyLearningScreen> with Single
                       const SizedBox(height: 6),
                       Text(
                         'Automated spaced repetition at Day 1, Day 3, Day 7, and 30 Days to maximize memory retention.',
-                        style: AppTextStyles.bodySm.copyWith(color: AppColors.textSecondary, height: 1.4),
+                        style: AppTextStyles.bodySm.copyWith(color: context.textSecondary, height: 1.4),
                       ),
                     ],
                   ),
@@ -762,7 +762,7 @@ class _MyLearningScreenState extends ConsumerState<MyLearningScreen> with Single
                   return Container(
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
-                      color: AppColors.surfaceCard,
+                      color: context.cardColor,
                       borderRadius: BorderRadius.circular(16),
                       border: Border.all(color: AppColors.softBeigeGrey),
                     ),
@@ -792,7 +792,7 @@ class _MyLearningScreenState extends ConsumerState<MyLearningScreen> with Single
                         const SizedBox(height: 8),
                         Text(
                           notif.message,
-                          style: AppTextStyles.bodyMd.copyWith(color: AppColors.textPrimary),
+                          style: AppTextStyles.bodyMd.copyWith(color: context.textPrimary),
                         ),
                         const SizedBox(height: 12),
                         SizedBox(
@@ -830,7 +830,7 @@ class _MyLearningScreenState extends ConsumerState<MyLearningScreen> with Single
           const SizedBox(height: 6),
           Text(
             'Launch a 50-MCQ random revision test from any enrolled branch topic bank.',
-            style: AppTextStyles.bodySm.copyWith(color: AppColors.textSecondary),
+            style: AppTextStyles.bodySm.copyWith(color: context.textSecondary),
           ),
           const SizedBox(height: 12),
           branchesAsync.when(
@@ -843,10 +843,10 @@ class _MyLearningScreenState extends ConsumerState<MyLearningScreen> with Single
                   return Container(
                     margin: const EdgeInsets.only(bottom: 10),
                     child: Material(
-                      color: AppColors.surfaceCard,
+                      color: context.cardColor,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(14),
-                        side: const BorderSide(color: AppColors.borderSubtle),
+                        side: BorderSide(color: context.borderColor),
                       ),
                       child: ListTile(
                         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
@@ -865,7 +865,7 @@ class _MyLearningScreenState extends ConsumerState<MyLearningScreen> with Single
                         ),
                         subtitle: Text(
                           'Tap to select a topic for revision test',
-                          style: AppTextStyles.bodySm.copyWith(color: AppColors.textSecondary, fontSize: 11),
+                          style: AppTextStyles.bodySm.copyWith(color: context.textSecondary, fontSize: 11),
                         ),
                         trailing: const Icon(Icons.chevron_right_rounded, color: AppColors.textMuted),
                         onTap: () {
@@ -890,7 +890,7 @@ class _MyLearningScreenState extends ConsumerState<MyLearningScreen> with Single
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
       decoration: BoxDecoration(
-        color: AppColors.surfaceCard,
+        color: context.cardColor,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: color.withOpacity(0.2)),
       ),
@@ -900,7 +900,7 @@ class _MyLearningScreenState extends ConsumerState<MyLearningScreen> with Single
           const SizedBox(height: 6),
           Text(
             day,
-            style: AppTextStyles.bodySm.copyWith(color: AppColors.textPrimary, fontWeight: FontWeight.bold),
+            style: AppTextStyles.bodySm.copyWith(color: context.textPrimary, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 2),
           Text(
@@ -919,9 +919,9 @@ class _MyLearningScreenState extends ConsumerState<MyLearningScreen> with Single
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: AppColors.surfaceCard,
+        color: context.cardColor,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.borderSubtle),
+        border: Border.all(color: context.borderColor),
       ),
       child: Column(
         children: [
@@ -942,7 +942,7 @@ class _MyLearningScreenState extends ConsumerState<MyLearningScreen> with Single
           const SizedBox(height: 6),
           Text(
             'Complete topics in the Branches tab to automatically schedule Day 1, Day 3, and Day 7 revision check-ins here.',
-            style: AppTextStyles.bodySm.copyWith(color: AppColors.textSecondary),
+            style: AppTextStyles.bodySm.copyWith(color: context.textSecondary),
             textAlign: TextAlign.center,
           ),
         ],

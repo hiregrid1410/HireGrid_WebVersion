@@ -1,4 +1,5 @@
 const placementMissionService = require("./placement-mission.service");
+const { broadcastEntityEvent } = require("../../services/realtime.service");
 
 class PlacementMissionController {
   async getMissions(req, res, next) {
@@ -171,6 +172,13 @@ class PlacementMissionController {
     const adminName = req.user.name || "Operator";
     try {
       const result = await placementMissionService.createMissionCM(req.body, adminName);
+      broadcastEntityEvent({
+        entity: "mission",
+        action: "created",
+        id: result.moduleId,
+        platform: req.body.platform || "both",
+        data: { id: result.moduleId, title: req.body.title }
+      });
       res.json({ success: true, moduleId: result.moduleId });
     } catch (err) {
       console.error("createMissionCM error:", err);

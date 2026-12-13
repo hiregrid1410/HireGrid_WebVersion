@@ -54,7 +54,7 @@ class MotivationEndScreen extends StatelessWidget {
                       'Your next opportunity is just a practice away…',
                       textAlign: TextAlign.center,
                       style: AppTextStyles.h2.copyWith(
-                        color: AppColors.textPrimary,
+                        color: context.textPrimary,
                         height: 1.5,
                         fontWeight: FontWeight.w700,
                       ),
@@ -64,7 +64,7 @@ class MotivationEndScreen extends StatelessWidget {
                     Text(
                       'Every module completed and every test attempted takes you one step closer to top company offers.',
                       textAlign: TextAlign.center,
-                      style: AppTextStyles.bodySm.copyWith(color: AppColors.textSecondary, height: 1.5),
+                      style: AppTextStyles.bodySm.copyWith(color: context.textSecondary, height: 1.5),
                     ).animate().fadeIn(delay: 350.ms),
                     const Spacer(),
 
@@ -101,9 +101,9 @@ class NoInternetStateWidget extends StatelessWidget {
               width: 80,
               height: 80,
               decoration: BoxDecoration(
-                color: AppColors.surfaceCardElevated,
+                color: context.cardColorElevated,
                 shape: BoxShape.circle,
-                border: Border.all(color: AppColors.borderSubtle),
+                border: Border.all(color: context.borderColor),
               ),
               child: const Icon(Icons.wifi_off_rounded, size: 40, color: AppColors.textMuted),
             ),
@@ -113,7 +113,7 @@ class NoInternetStateWidget extends StatelessWidget {
             Text(
               'Please check your network settings and try again.',
               textAlign: TextAlign.center,
-              style: AppTextStyles.bodyMd.copyWith(color: AppColors.textSecondary),
+              style: AppTextStyles.bodyMd.copyWith(color: context.textSecondary),
             ),
             const SizedBox(height: 24),
             PrimaryButton(

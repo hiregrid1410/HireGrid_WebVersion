@@ -105,7 +105,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
 
     showModalBottomSheet(
       context: context,
-      backgroundColor: AppColors.surfaceWhite,
+      backgroundColor: context.cardColor,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -119,7 +119,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
             const SizedBox(height: 8),
             Text(
               'Select your core engineering discipline to customize your study modules.',
-              style: AppTextStyles.bodySm.copyWith(color: AppColors.textSecondary),
+              style: AppTextStyles.bodySm.copyWith(color: context.textSecondary),
             ),
             const SizedBox(height: 16),
             ...branchesList.map((b) {
@@ -135,7 +135,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                   b.name,
                   style: AppTextStyles.bodyMd.copyWith(
                     fontWeight: isCur ? FontWeight.w700 : FontWeight.w500,
-                    color: isCur ? AppColors.primaryGreen : AppColors.textPrimary,
+                    color: isCur ? AppColors.primaryGreen : context.textPrimary,
                   ),
                 ),
                 onTap: () {
@@ -171,7 +171,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
               Center(
                 child: CircleAvatar(
                   radius: 40,
-                  backgroundColor: AppColors.surfaceWhite,
+                  backgroundColor: context.cardColor,
                   child: Text(
                     _nameController.text.isNotEmpty ? _nameController.text.substring(0, 1).toUpperCase() : 'S',
                     style: AppTextStyles.h1.copyWith(color: AppColors.primaryGreen, fontSize: 28),
@@ -203,25 +203,25 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Academic Semester', style: AppTextStyles.bodySm.copyWith(color: AppColors.textSecondary)),
+                  Text('Academic Semester', style: AppTextStyles.bodySm.copyWith(color: context.textSecondary)),
                   const SizedBox(height: 8),
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 16),
                     decoration: BoxDecoration(
-                      color: AppColors.surfaceInput,
+                      color: context.inputColor,
                       borderRadius: BorderRadius.circular(14),
-                      border: Border.all(color: AppColors.borderSubtle),
+                      border: Border.all(color: context.borderColor),
                     ),
                     child: DropdownButtonHideUnderline(
                       child: DropdownButton<String>(
                         value: _selectedSemester,
                         isExpanded: true,
-                        dropdownColor: AppColors.surfaceCardElevated,
+                        dropdownColor: context.cardColorElevated,
                         icon: const Icon(Icons.keyboard_arrow_down_rounded, color: AppColors.textMuted),
                         items: _semesters.map((s) {
                           return DropdownMenuItem(
                             value: s,
-                            child: Text(s, style: AppTextStyles.bodyMd.copyWith(color: AppColors.textPrimary)),
+                            child: Text(s, style: AppTextStyles.bodyMd.copyWith(color: context.textPrimary)),
                           );
                         }).toList(),
                         onChanged: (val) {
@@ -238,14 +238,14 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Academic Branch', style: AppTextStyles.bodySm.copyWith(color: AppColors.textSecondary)),
+                  Text('Academic Branch', style: AppTextStyles.bodySm.copyWith(color: context.textSecondary)),
                   const SizedBox(height: 8),
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                     decoration: BoxDecoration(
-                      color: AppColors.surfaceInput,
+                      color: context.inputColor,
                       borderRadius: BorderRadius.circular(14),
-                      border: Border.all(color: AppColors.borderSubtle),
+                      border: Border.all(color: context.borderColor),
                     ),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -254,7 +254,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                           child: Text(
                             _selectedBranch,
                             style: AppTextStyles.bodyMd.copyWith(
-                              color: AppColors.textPrimary,
+                              color: context.textPrimary,
                               fontWeight: FontWeight.w600,
                             ),
                           ),

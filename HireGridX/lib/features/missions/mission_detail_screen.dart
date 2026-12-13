@@ -94,7 +94,7 @@ class _MissionDetailScreenState extends ConsumerState<MissionDetailScreen> with 
                                   Container(
                                     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                                     decoration: BoxDecoration(
-                                      color: AppColors.surfaceWhite,
+                                      color: context.cardColor,
                                       borderRadius: BorderRadius.circular(8),
                                       border: Border.all(color: AppColors.softBeigeGrey),
                                     ),
@@ -136,9 +136,9 @@ class _MissionDetailScreenState extends ConsumerState<MissionDetailScreen> with 
                   Container(
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
-                      color: AppColors.surfaceCard,
+                      color: context.cardColor,
                       borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: AppColors.borderSubtle),
+                      border: Border.all(color: context.borderColor),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -156,7 +156,7 @@ class _MissionDetailScreenState extends ConsumerState<MissionDetailScreen> with 
                         const SizedBox(height: 10),
                         Text(
                           mission.description,
-                          style: AppTextStyles.bodySm.copyWith(color: AppColors.textSecondary),
+                          style: AppTextStyles.bodySm.copyWith(color: context.textSecondary),
                         ),
                       ],
                     ),
@@ -169,7 +169,7 @@ class _MissionDetailScreenState extends ConsumerState<MissionDetailScreen> with 
                     indicatorColor: AppColors.primaryGreen,
                     indicatorWeight: 3,
                     labelColor: AppColors.primaryGreen,
-                    unselectedLabelColor: AppColors.textSecondary,
+                    unselectedLabelColor: context.textSecondary,
                     labelStyle: AppTextStyles.bodyMd.copyWith(fontWeight: FontWeight.w700),
                     tabs: const [
                       Tab(text: 'Live Assessments'),
@@ -219,9 +219,9 @@ class _MissionDetailScreenState extends ConsumerState<MissionDetailScreen> with 
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: AppColors.surfaceCard,
+        color: context.cardColor,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.borderSubtle),
+        border: Border.all(color: context.borderColor),
       ),
       child: Row(
         children: [
@@ -229,7 +229,7 @@ class _MissionDetailScreenState extends ConsumerState<MissionDetailScreen> with 
             width: 44,
             height: 44,
             decoration: BoxDecoration(
-              color: AppColors.surfaceInput,
+              color: context.inputColor,
               borderRadius: BorderRadius.circular(12),
             ),
             child: Center(
@@ -251,7 +251,7 @@ class _MissionDetailScreenState extends ConsumerState<MissionDetailScreen> with 
                 const SizedBox(height: 2),
                 Text(
                   '${exam.typeSubtitle} • ${exam.endsInText}',
-                  style: AppTextStyles.bodySm.copyWith(color: AppColors.textSecondary),
+                  style: AppTextStyles.bodySm.copyWith(color: context.textSecondary),
                 ),
               ],
             ),
@@ -267,7 +267,7 @@ class _MissionDetailScreenState extends ConsumerState<MissionDetailScreen> with 
                 : Container(
                     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                     decoration: BoxDecoration(
-                      color: AppColors.surfaceInput,
+                      color: context.inputColor,
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Text('Notify', style: AppTextStyles.bodySm.copyWith(color: AppColors.textMuted)),

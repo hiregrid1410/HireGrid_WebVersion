@@ -120,7 +120,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
           Text(
             'We have emailed a password reset link to\n${_emailController.text}',
             textAlign: TextAlign.center,
-            style: AppTextStyles.bodyMd.copyWith(color: AppColors.textSecondary),
+            style: AppTextStyles.bodyMd.copyWith(color: context.textSecondary),
           ),
           const SizedBox(height: 36),
           PrimaryButton(

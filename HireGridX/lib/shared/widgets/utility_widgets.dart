@@ -19,7 +19,7 @@ class ShimmerCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Shimmer.fromColors(
       baseColor: AppColors.lightGrey,
-      highlightColor: AppColors.surfaceWhite,
+      highlightColor: context.cardColor,
       child: Container(
         height: height,
         width: width ?? double.infinity,
@@ -71,7 +71,7 @@ class EmptyStateWidget extends StatelessWidget {
             const SizedBox(height: 8),
             Text(
               message,
-              style: AppTextStyles.bodyMd.copyWith(color: AppColors.textSecondary),
+              style: AppTextStyles.bodyMd.copyWith(color: context.textSecondary),
               textAlign: TextAlign.center,
             ),
             if (actionText != null && onAction != null) ...[
@@ -124,7 +124,7 @@ class SettingsTile extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       decoration: BoxDecoration(
-        color: AppColors.surfaceWhite,
+        color: context.cardColor,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: AppColors.softBeigeGrey),
       ),
@@ -147,7 +147,7 @@ class SettingsTile extends StatelessWidget {
           title: Text(
             title,
             style: AppTextStyles.bodyMd.copyWith(
-              color: textColor ?? AppColors.textPrimary,
+              color: textColor ?? context.textPrimary,
               fontWeight: FontWeight.w600,
             ),
           ),
@@ -185,7 +185,7 @@ class PaymentMethodTile extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       decoration: BoxDecoration(
-        color: isSelected ? AppColors.paleMint : AppColors.surfaceWhite,
+        color: isSelected ? AppColors.paleMint : context.cardColor,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
           color: isSelected ? AppColors.forestGreen : AppColors.softBeigeGrey,
@@ -207,12 +207,12 @@ class PaymentMethodTile extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: isSelected
                         ? AppColors.forestGreen.withOpacity(0.15)
-                        : AppColors.warmCream,
+                        : context.bgColor,
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Icon(
                     icon,
-                    color: isSelected ? AppColors.forestGreen : AppColors.textSecondary,
+                    color: isSelected ? AppColors.forestGreen : context.textSecondary,
                     size: 22,
                   ),
                 ),
@@ -225,13 +225,13 @@ class PaymentMethodTile extends StatelessWidget {
                         title,
                         style: AppTextStyles.bodyMd.copyWith(
                           fontWeight: FontWeight.w700,
-                          color: AppColors.textPrimary,
+                          color: context.textPrimary,
                         ),
                       ),
                       const SizedBox(height: 2),
                       Text(
                         subtitle,
-                        style: AppTextStyles.bodySm.copyWith(color: AppColors.textSecondary),
+                        style: AppTextStyles.bodySm.copyWith(color: context.textSecondary),
                       ),
                     ],
                   ),

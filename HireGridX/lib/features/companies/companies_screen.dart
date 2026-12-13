@@ -44,7 +44,7 @@ class _CompaniesScreenState extends ConsumerState<CompaniesScreen> {
               child: TextFormField(
                 controller: _searchController,
                 onChanged: (val) => setState(() => _searchQuery = val.toLowerCase()),
-                style: AppTextStyles.bodyMd.copyWith(color: AppColors.textPrimary),
+                style: AppTextStyles.bodyMd.copyWith(color: context.textPrimary),
                 decoration: InputDecoration(
                   hintText: 'Search company by name...',
                   prefixIcon: const Icon(Icons.search_rounded, color: AppColors.textMuted, size: 20),
@@ -73,15 +73,15 @@ class _CompaniesScreenState extends ConsumerState<CompaniesScreen> {
                       label: Text(f),
                       selected: isSelected,
                       selectedColor: AppColors.paleMint,
-                      backgroundColor: AppColors.surfaceWhite,
+                      backgroundColor: context.cardColor,
                       labelStyle: AppTextStyles.bodySm.copyWith(
-                        color: isSelected ? AppColors.forestGreen : AppColors.textSecondary,
+                        color: isSelected ? AppColors.forestGreen : context.textSecondary,
                         fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
                       ),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(999),
                         side: BorderSide(
-                          color: isSelected ? AppColors.primaryGreen : AppColors.borderSubtle,
+                          color: isSelected ? AppColors.primaryGreen : context.borderColor,
                         ),
                       ),
                       onSelected: (_) {
@@ -112,7 +112,10 @@ class _CompaniesScreenState extends ConsumerState<CompaniesScreen> {
                   title: 'Unable to load companies',
                   message: err.toString(),
                   actionText: 'Retry',
-                  onAction: () => ref.refresh(companiesListProvider),
+                  onAction: () {
+                    ref.read(companiesForceRefreshProvider.notifier).state = true;
+                    ref.refresh(companiesListProvider);
+                  },
                 ),
                 data: (companies) {
                   final filtered = companies.where((c) {
@@ -153,10 +156,10 @@ class _CompaniesScreenState extends ConsumerState<CompaniesScreen> {
                         child: Container(
                           padding: const EdgeInsets.all(14),
                           decoration: BoxDecoration(
-                            color: AppColors.surfaceCard,
+                            color: context.cardColor,
                             borderRadius: BorderRadius.circular(16),
                             border: Border.all(
-                              color: isPaid ? AppColors.borderSubtle : AppColors.primaryGreen.withOpacity(0.3),
+                              color: isPaid ? context.borderColor : AppColors.primaryGreen.withOpacity(0.3),
                             ),
                           ),
                           child: Column(
@@ -170,15 +173,15 @@ class _CompaniesScreenState extends ConsumerState<CompaniesScreen> {
                                     width: 44,
                                     height: 44,
                                     decoration: BoxDecoration(
-                                      color: AppColors.surfaceInput,
+                                      color: context.inputColor,
                                       borderRadius: BorderRadius.circular(12),
-                                      border: Border.all(color: AppColors.borderSubtle),
+                                      border: Border.all(color: context.borderColor),
                                     ),
                                     child: Center(
                                       child: Text(
                                         company.name.substring(0, company.name.length >= 3 ? 3 : company.name.length).toUpperCase(),
                                         style: AppTextStyles.h3.copyWith(
-                                          color: isPaid ? AppColors.textSecondary : AppColors.primaryGreen,
+                                          color: isPaid ? context.textSecondary : AppColors.primaryGreen,
                                           fontWeight: FontWeight.w800,
                                           fontSize: 12,
                                         ),
@@ -207,7 +210,7 @@ class _CompaniesScreenState extends ConsumerState<CompaniesScreen> {
                                   Text(
                                     '${company.totalExams} Assessments',
                                     style: AppTextStyles.bodySm.copyWith(
-                                      color: AppColors.textSecondary,
+                                      color: context.textSecondary,
                                       fontSize: 11,
                                     ),
                                   ),

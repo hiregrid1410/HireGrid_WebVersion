@@ -9,7 +9,6 @@ import '../../core/theme/text_styles.dart';
 import '../../data/models/question_model.dart';
 import '../../shared/widgets/app_buttons.dart';
 import '../../shared/widgets/exam_widgets.dart';
-import '../../data/mock/mock_data.dart';
 import '../../core/security/secure_screen_wrapper.dart';
 
 class ExamResultScreen extends ConsumerStatefulWidget {
@@ -91,7 +90,7 @@ class _ExamResultScreenState extends ConsumerState<ExamResultScreen> {
                       return Text(
                         'Great job, $userName! Here\'s your performance breakdown.',
                         textAlign: TextAlign.center,
-                        style: AppTextStyles.bodySm.copyWith(color: AppColors.textSecondary),
+                        style: AppTextStyles.bodySm.copyWith(color: context.textSecondary),
                       );
                     },
                   ),
@@ -162,7 +161,7 @@ class _ExamResultScreenState extends ConsumerState<ExamResultScreen> {
                               ? '${_result!.timeTakenSeconds ~/ 60}m ${_result!.timeTakenSeconds % 60}s'
                               : '22m 30s',
                           subvalue: '',
-                          valueColor: AppColors.textPrimary,
+                          valueColor: context.textPrimary,
                         ),
                       ),
                     ],
@@ -244,12 +243,12 @@ class _ExamResultScreenState extends ConsumerState<ExamResultScreen> {
                           margin: const EdgeInsets.only(bottom: 16),
                           padding: const EdgeInsets.all(16),
                           decoration: BoxDecoration(
-                            color: AppColors.surfaceCard,
+                            color: context.cardColor,
                             borderRadius: BorderRadius.circular(16),
                             border: Border.all(
                               color: isCorrect
                                   ? AppColors.primaryGreen.withOpacity(0.4)
-                                  : (isAnswered ? AppColors.danger.withOpacity(0.4) : AppColors.borderSubtle),
+                                  : (isAnswered ? AppColors.danger.withOpacity(0.4) : context.borderColor),
                             ),
                           ),
                           child: Column(
@@ -300,7 +299,7 @@ class _ExamResultScreenState extends ConsumerState<ExamResultScreen> {
                               Container(
                                 padding: const EdgeInsets.all(12),
                                 decoration: BoxDecoration(
-                                  color: AppColors.surfaceInput,
+                                  color: context.inputColor,
                                   borderRadius: BorderRadius.circular(10),
                                 ),
                                 child: Row(
@@ -311,7 +310,7 @@ class _ExamResultScreenState extends ConsumerState<ExamResultScreen> {
                                     Expanded(
                                       child: Text(
                                         'Explanation: ${q.explanation}',
-                                        style: AppTextStyles.bodySm.copyWith(color: AppColors.textSecondary),
+                                        style: AppTextStyles.bodySm.copyWith(color: context.textSecondary),
                                       ),
                                     ),
                                   ],
@@ -365,9 +364,9 @@ class _ExamResultScreenState extends ConsumerState<ExamResultScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       decoration: BoxDecoration(
-        color: AppColors.surfaceCard,
+        color: context.cardColor,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.borderSubtle),
+        border: Border.all(color: context.borderColor),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

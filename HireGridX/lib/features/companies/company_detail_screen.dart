@@ -22,7 +22,7 @@ class CompanyDetailScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(companyId.toUpperCase()),
+        title: Text(companyAsync.valueOrNull?.name ?? 'Company Details'),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios_rounded, size: 20),
           onPressed: () => context.pop(),
@@ -62,9 +62,9 @@ class CompanyDetailScreen extends ConsumerWidget {
                     width: double.infinity,
                     padding: const EdgeInsets.all(20),
                     decoration: BoxDecoration(
-                      gradient: AppColors.cardGradient,
+                      color: context.cardColor,
                       borderRadius: BorderRadius.circular(18),
-                      border: Border.all(color: AppColors.borderSubtle),
+                      border: Border.all(color: context.borderColor),
                     ),
                     child: Column(
                       children: [
@@ -72,15 +72,15 @@ class CompanyDetailScreen extends ConsumerWidget {
                           width: 64,
                           height: 64,
                           decoration: BoxDecoration(
-                            color: AppColors.surfaceInput,
+                            color: context.inputColor,
                             borderRadius: BorderRadius.circular(16),
-                            border: Border.all(color: AppColors.borderSubtle),
+                            border: Border.all(color: context.borderColor),
                           ),
                           child: Center(
                             child: Text(
                               company.name.substring(0, company.name.length >= 3 ? 3 : company.name.length).toUpperCase(),
                               style: AppTextStyles.h2.copyWith(
-                                color: isCompanyPaid ? AppColors.accentYellow : AppColors.primaryGreen,
+                                color: isCompanyPaid ? AppColors.accentYellow : context.primaryGreen,
                                 fontWeight: FontWeight.w800,
                               ),
                             ),
@@ -97,7 +97,7 @@ class CompanyDetailScreen extends ConsumerWidget {
                         Text(
                           company.description,
                           textAlign: TextAlign.center,
-                          style: AppTextStyles.bodySm.copyWith(color: AppColors.textSecondary),
+                          style: AppTextStyles.bodySm.copyWith(color: context.textSecondary),
                         ),
                         const SizedBox(height: 16),
                         Row(
@@ -117,9 +117,9 @@ class CompanyDetailScreen extends ConsumerWidget {
                   Container(
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
-                      color: AppColors.surfaceCard,
+                      color: context.cardColor,
                       borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: AppColors.borderSubtle),
+                      border: Border.all(color: context.borderColor),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -134,7 +134,7 @@ class CompanyDetailScreen extends ConsumerWidget {
                         const SizedBox(height: 10),
                         Text(
                           'These assessments are designed for educational and practice purposes. Patterns and questions are modeled on past candidate placement experiences.',
-                          style: AppTextStyles.bodySm.copyWith(color: AppColors.textSecondary, height: 1.4),
+                          style: AppTextStyles.bodySm.copyWith(color: context.textSecondary, height: 1.4),
                         ),
                         if (company.hiringCriteria.isNotEmpty) ...[
                           const SizedBox(height: 12),
@@ -287,9 +287,9 @@ class CompanyDetailScreen extends ConsumerWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.surfaceCard,
+        color: context.cardColor,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: isLocked ? AppColors.accentYellow.withOpacity(0.3) : AppColors.borderSubtle),
+        border: Border.all(color: isLocked ? AppColors.accentYellow.withOpacity(0.3) : context.borderColor),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -300,13 +300,13 @@ class CompanyDetailScreen extends ConsumerWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
-                  color: AppColors.surfaceInput,
+                  color: context.inputColor,
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: Text(
                   'MODULE-$moduleNumber • $category',
                   style: AppTextStyles.label.copyWith(
-                    color: AppColors.textSecondary,
+                    color: context.textSecondary,
                     fontSize: 10,
                     fontWeight: FontWeight.w700,
                   ),
@@ -335,7 +335,7 @@ class CompanyDetailScreen extends ConsumerWidget {
           const SizedBox(height: 6),
           Text(
             '$qsCount Qs · $durationMins mins · Pass: $passPercentage%',
-            style: AppTextStyles.bodySm.copyWith(color: AppColors.textSecondary, fontSize: 12),
+            style: AppTextStyles.bodySm.copyWith(color: context.textSecondary, fontSize: 12),
           ),
           const SizedBox(height: 14),
           SizedBox(
@@ -363,7 +363,7 @@ class CompanyDetailScreen extends ConsumerWidget {
   void _showUpgradeModal(BuildContext context) {
     showModalBottomSheet(
       context: context,
-      backgroundColor: AppColors.surfaceCardElevated,
+      backgroundColor: context.cardColorElevated,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -390,7 +390,7 @@ class CompanyDetailScreen extends ConsumerWidget {
             const SizedBox(height: 8),
             Text(
               'This company assessment is exclusively available for Premium members. Upgrade your plan to get full access.',
-              style: AppTextStyles.bodySm.copyWith(color: AppColors.textSecondary),
+              style: AppTextStyles.bodySm.copyWith(color: context.textSecondary),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 24),

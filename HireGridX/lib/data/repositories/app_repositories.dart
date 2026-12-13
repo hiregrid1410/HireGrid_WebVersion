@@ -6,6 +6,7 @@ import '../models/mission_model.dart';
 import '../models/plan_model.dart';
 import '../models/device_model.dart';
 import '../models/revision_model.dart';
+import '../models/news_model.dart';
 
 abstract class AuthRepository {
   Future<UserModel> login(String emailOrMobile, String password);
@@ -25,7 +26,7 @@ abstract class AuthRepository {
 }
 
 abstract class CompanyRepository {
-  Future<List<CompanyModel>> getCompanies({String? filter});
+  Future<List<CompanyModel>> getCompanies({String? filter, bool forceRefresh = false});
   Future<CompanyModel?> getCompanyById(String id);
   Future<List<ModuleTestModel>> getCompanyAssessments(String companyId);
 }
@@ -112,5 +113,9 @@ abstract class ProfileRepository {
 
 abstract class StorageRepository {
   Future<String> uploadMedia(String filePath, {String purpose = 'payment-proof'});
+}
+
+abstract class NewsRepository {
+  Future<List<NewsPostModel>> getPublishedNews({bool forceRefresh = false});
 }
 

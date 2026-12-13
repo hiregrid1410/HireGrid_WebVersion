@@ -2,7 +2,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 import '../../providers/app_providers.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/text_styles.dart';
@@ -167,7 +166,7 @@ class _ExamScreenState extends ConsumerState<ExamScreen> with WidgetsBindingObse
   void _showQuestionPaletteBottomSheet() {
     showModalBottomSheet(
       context: context,
-      backgroundColor: AppColors.surfaceCardElevated,
+      backgroundColor: context.cardColorElevated,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -196,7 +195,7 @@ class _ExamScreenState extends ConsumerState<ExamScreen> with WidgetsBindingObse
                 children: [
                   _buildLegendItem(AppColors.primaryGreen, 'Answered'),
                   _buildLegendItem(AppColors.accentYellow, 'Marked'),
-                  _buildLegendItem(AppColors.surfaceInput, 'Unanswered'),
+                  _buildLegendItem(context.inputColor, 'Unanswered'),
                 ],
               ),
               const SizedBox(height: 18),
@@ -216,14 +215,14 @@ class _ExamScreenState extends ConsumerState<ExamScreen> with WidgetsBindingObse
                   final isMarked = _markedForReview.contains(q.id);
                   final isCurrent = index == _currentIndex;
 
-                  Color bg = AppColors.surfaceInput;
-                  Color textCol = AppColors.textSecondary;
+                  Color bg = context.inputColor;
+                  Color textCol = context.textSecondary;
                   if (isMarked) {
-                    bg = AppColors.accentYellow.withOpacity(0.2);
+                    bg = AppColors.accentYellow.withValues(alpha: 0.2);
                     textCol = AppColors.accentYellow;
                   } else if (isAnswered) {
-                    bg = AppColors.primaryGreen.withOpacity(0.2);
-                    textCol = AppColors.primaryGreen;
+                    bg = context.primaryGreen.withValues(alpha: 0.2);
+                    textCol = context.primaryGreen;
                   }
 
                   return InkWell(
@@ -234,7 +233,7 @@ class _ExamScreenState extends ConsumerState<ExamScreen> with WidgetsBindingObse
                         color: bg,
                         borderRadius: BorderRadius.circular(10),
                         border: Border.all(
-                          color: isCurrent ? AppColors.primaryGreen : AppColors.borderSubtle,
+                          color: isCurrent ? context.primaryGreen : context.borderColor,
                           width: isCurrent ? 2 : 1,
                         ),
                       ),
@@ -242,7 +241,7 @@ class _ExamScreenState extends ConsumerState<ExamScreen> with WidgetsBindingObse
                         child: Text(
                           '${index + 1}',
                           style: AppTextStyles.h3.copyWith(
-                            color: isCurrent ? AppColors.primaryGreen : textCol,
+                            color: isCurrent ? context.primaryGreen : textCol,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
@@ -269,7 +268,7 @@ class _ExamScreenState extends ConsumerState<ExamScreen> with WidgetsBindingObse
           decoration: BoxDecoration(color: color, shape: BoxShape.circle),
         ),
         const SizedBox(width: 6),
-        Text(label, style: AppTextStyles.bodySm.copyWith(color: AppColors.textSecondary)),
+        Text(label, style: AppTextStyles.bodySm.copyWith(color: context.textSecondary)),
       ],
     );
   }
@@ -282,7 +281,7 @@ class _ExamScreenState extends ConsumerState<ExamScreen> with WidgetsBindingObse
       context: context,
       builder: (context) {
         return AlertDialog(
-          backgroundColor: AppColors.surfaceCardElevated,
+          backgroundColor: context.cardColorElevated,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
           title: Text('Submit Exam?', style: AppTextStyles.h2),
           content: Column(
@@ -294,7 +293,7 @@ class _ExamScreenState extends ConsumerState<ExamScreen> with WidgetsBindingObse
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: AppColors.surfaceInput,
+                  color: context.inputColor,
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Row(
@@ -348,8 +347,9 @@ class _ExamScreenState extends ConsumerState<ExamScreen> with WidgetsBindingObse
 
     final timeTaken = _initialDurationSeconds - _remainingSeconds;
 
+    dynamic submittedResult;
     try {
-      await ref.read(examRepositoryProvider).submitExam(
+      submittedResult = await ref.read(examRepositoryProvider).submitExam(
         attemptId: _activeAttemptId.isNotEmpty ? _activeAttemptId : widget.attemptId,
         answers: _selectedAnswers,
         timeTakenSeconds: timeTaken > 0 ? timeTaken : 1,
@@ -362,7 +362,10 @@ class _ExamScreenState extends ConsumerState<ExamScreen> with WidgetsBindingObse
     }
 
     if (mounted) {
-      context.go('/exam/${_activeAttemptId.isNotEmpty ? _activeAttemptId : widget.attemptId}/result');
+      context.go(
+        '/exam/${_activeAttemptId.isNotEmpty ? _activeAttemptId : widget.attemptId}/result',
+        extra: submittedResult,
+      );
     }
   }
 
@@ -370,7 +373,7 @@ class _ExamScreenState extends ConsumerState<ExamScreen> with WidgetsBindingObse
     final shouldExit = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        backgroundColor: AppColors.surfaceCardElevated,
+        backgroundColor: context.cardColorElevated,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
         title: Text('Exit Exam?', style: AppTextStyles.h2),
         content: Text(
@@ -494,15 +497,15 @@ class _ExamScreenState extends ConsumerState<ExamScreen> with WidgetsBindingObse
                       child: Container(
                         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                         decoration: BoxDecoration(
-                          color: AppColors.surfaceCard,
+                          color: context.cardColor,
                           borderRadius: BorderRadius.circular(8),
-                          border: Border.all(color: AppColors.borderSubtle),
+                          border: Border.all(color: context.borderColor),
                         ),
                         child: Row(
                           children: [
-                            const Icon(Icons.grid_view_rounded, size: 16, color: AppColors.textSecondary),
+                            Icon(Icons.grid_view_rounded, size: 16, color: context.textSecondary),
                             const SizedBox(width: 6),
-                            Text('Palette', style: AppTextStyles.bodySm.copyWith(color: AppColors.textSecondary)),
+                            Text('Palette', style: AppTextStyles.bodySm.copyWith(color: context.textSecondary)),
                           ],
                         ),
                       ),
@@ -551,7 +554,7 @@ class _ExamScreenState extends ConsumerState<ExamScreen> with WidgetsBindingObse
                           Text(
                             'Mark for Review',
                             style: AppTextStyles.bodyMd.copyWith(
-                              color: isMarked ? AppColors.forestGreen : AppColors.textSecondary,
+                              color: isMarked ? AppColors.forestGreen : context.textSecondary,
                               fontWeight: isMarked ? FontWeight.w600 : FontWeight.w400,
                             ),
                           ),
@@ -565,9 +568,9 @@ class _ExamScreenState extends ConsumerState<ExamScreen> with WidgetsBindingObse
               // Bottom Navigation Actions: Prev, Next / Submit
               Container(
                 padding: const EdgeInsets.all(16),
-                decoration: const BoxDecoration(
-                  color: AppColors.surfaceCardElevated,
-                  border: Border(top: BorderSide(color: AppColors.borderSubtle)),
+                decoration: BoxDecoration(
+                  color: context.cardColorElevated,
+                  border: Border(top: BorderSide(color: context.borderColor)),
                 ),
                 child: Row(
                   children: [
@@ -583,6 +586,32 @@ class _ExamScreenState extends ConsumerState<ExamScreen> with WidgetsBindingObse
                         ),
                       ),
                       const SizedBox(width: 12),
+                    ],
+                    if (_currentIndex < _questions.length - 1) ...[
+                      OutlinedButton(
+                        style: OutlinedButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+                          side: BorderSide(color: context.borderColor),
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                        ),
+                        onPressed: () {
+                          setState(() {
+                            _currentIndex++;
+                          });
+                        },
+                        child: Text('Skip', style: AppTextStyles.button.copyWith(color: context.textSecondary)),
+                      ),
+                      const SizedBox(width: 8),
+                      OutlinedButton(
+                        style: OutlinedButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+                          side: BorderSide(color: context.primaryGreen),
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                        ),
+                        onPressed: _showSubmitConfirmationDialog,
+                        child: Text('Submit', style: AppTextStyles.button.copyWith(color: context.primaryGreen)),
+                      ),
+                      const SizedBox(width: 8),
                     ],
                     Expanded(
                       child: _currentIndex == _questions.length - 1

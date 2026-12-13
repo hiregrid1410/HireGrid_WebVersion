@@ -27,7 +27,8 @@ import {
   Smartphone,
   Globe,
   MonitorSmartphone,
-  Upload
+  Upload,
+  Newspaper
 } from "lucide-react";
 import {
   ResponsiveContainer,
@@ -60,6 +61,7 @@ const AdminModulesTab = lazy(() =>
 const AdminExamsTab = lazy(() =>
   import("../../components/admin/AdminExamsTab").then((m) => ({ default: m.AdminExamsTab }))
 );
+const AdminNewsTab = lazy(() => import("../../components/admin/AdminNewsTab"));
 
 import { api } from "../../lib/api";
 import { showToast } from "../../components/common/Toast";
@@ -416,6 +418,13 @@ export default function ContentManagerDashboard() {
                 label="Placement Missions"
                 active={activeTab === "placement-missions"}
                 onClick={() => setActiveTab("placement-missions")}
+                isOpen={sidebarOpen}
+              />
+              <SidebarItem
+                icon={<Newspaper />}
+                label="News (App Only)"
+                active={activeTab === "news"}
+                onClick={() => setActiveTab("news")}
                 isOpen={sidebarOpen}
               />
             </div>
@@ -1108,6 +1117,12 @@ export default function ContentManagerDashboard() {
               {activeTab === "revision-modules" && (
                 <div className="animate-in fade-in duration-200">
                   <AdminRevisionModulesTab isContentManager={true} userName={userName} />
+                </div>
+              )}
+
+              {activeTab === "news" && (
+                <div className="animate-in fade-in duration-200">
+                  <AdminNewsTab isContentManager={true} userName={userName} />
                 </div>
               )}
             </Suspense>

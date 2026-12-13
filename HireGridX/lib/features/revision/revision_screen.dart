@@ -6,7 +6,6 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/text_styles.dart';
 import '../../data/models/revision_model.dart';
 import '../../providers/app_providers.dart';
-import '../../shared/widgets/utility_widgets.dart';
 
 class RevisionScreen extends ConsumerStatefulWidget {
   const RevisionScreen({super.key});
@@ -71,7 +70,7 @@ class _RevisionScreenState extends ConsumerState<RevisionScreen> with SingleTick
                     onPressed: () => ref.refresh(revisionSchedulesProvider),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppColors.primaryGreen,
-                      foregroundColor: Colors.black,
+                      foregroundColor: context.textPrimary,
                     ),
                     child: const Text('Retry'),
                   ),
@@ -118,7 +117,7 @@ class _RevisionScreenState extends ConsumerState<RevisionScreen> with SingleTick
                 const SizedBox(height: 8),
                 Text(
                   'No revisions due right now. You can check upcoming schedules or keep learning new topics in the Learning section.',
-                  style: AppTextStyles.bodyMd.copyWith(color: AppColors.textSecondary),
+                  style: AppTextStyles.bodyMd.copyWith(color: context.textSecondary),
                   textAlign: TextAlign.center,
                 ),
               ],
@@ -159,7 +158,7 @@ class _RevisionScreenState extends ConsumerState<RevisionScreen> with SingleTick
                 Container(
                   padding: const EdgeInsets.all(20),
                   decoration: BoxDecoration(
-                    color: AppColors.surfaceCardElevated,
+                    color: context.cardColorElevated,
                     shape: BoxShape.circle,
                   ),
                   child: const Icon(Icons.calendar_today_rounded, color: AppColors.textMuted, size: 54),
@@ -169,7 +168,7 @@ class _RevisionScreenState extends ConsumerState<RevisionScreen> with SingleTick
                 const SizedBox(height: 8),
                 Text(
                   'Complete topics and tests in the Learning tab to automatically trigger Day 1, Day 3, and Day 7 spaced revisions.',
-                  style: AppTextStyles.bodyMd.copyWith(color: AppColors.textSecondary),
+                  style: AppTextStyles.bodyMd.copyWith(color: context.textSecondary),
                   textAlign: TextAlign.center,
                 ),
               ],
@@ -210,7 +209,7 @@ class _RevisionScreenState extends ConsumerState<RevisionScreen> with SingleTick
                 Container(
                   padding: const EdgeInsets.all(20),
                   decoration: BoxDecoration(
-                    color: AppColors.surfaceCardElevated,
+                    color: context.cardColorElevated,
                     shape: BoxShape.circle,
                   ),
                   child: const Icon(Icons.history_rounded, color: AppColors.textMuted, size: 54),
@@ -220,7 +219,7 @@ class _RevisionScreenState extends ConsumerState<RevisionScreen> with SingleTick
                 const SizedBox(height: 8),
                 Text(
                   'Complete your due revision tests to lock in concepts and see your mastery history here.',
-                  style: AppTextStyles.bodyMd.copyWith(color: AppColors.textSecondary),
+                  style: AppTextStyles.bodyMd.copyWith(color: context.textSecondary),
                   textAlign: TextAlign.center,
                 ),
               ],
@@ -255,10 +254,10 @@ class _RevisionScreenState extends ConsumerState<RevisionScreen> with SingleTick
     return Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        gradient: AppColors.cardGradient,
+        color: context.cardColor,
         borderRadius: BorderRadius.circular(18),
         border: Border.all(
-          color: isDue && !isLocked ? AppColors.primaryGreen.withOpacity(0.4) : AppColors.borderSubtle,
+          color: isDue && !isLocked ? AppColors.primaryGreen.withOpacity(0.4) : context.borderColor,
         ),
         boxShadow: isDue && !isLocked
             ? [
@@ -308,7 +307,7 @@ class _RevisionScreenState extends ConsumerState<RevisionScreen> with SingleTick
                   const SizedBox(width: 4),
                   Text(
                     '${item.mcqCount} Random MCQs',
-                    style: AppTextStyles.label.copyWith(color: AppColors.textSecondary, fontSize: 11),
+                    style: AppTextStyles.label.copyWith(color: context.textSecondary, fontSize: 11),
                   ),
                 ],
               ),
@@ -332,9 +331,9 @@ class _RevisionScreenState extends ConsumerState<RevisionScreen> with SingleTick
             Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: AppColors.surfaceCardElevated,
+                color: context.cardColorElevated,
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: AppColors.borderSubtle),
+                border: Border.all(color: context.borderColor),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -351,7 +350,7 @@ class _RevisionScreenState extends ConsumerState<RevisionScreen> with SingleTick
                       ),
                       Text(
                         '${item.completedModules}/${item.totalModules} modules',
-                        style: AppTextStyles.label.copyWith(color: AppColors.textSecondary, fontSize: 11),
+                        style: AppTextStyles.label.copyWith(color: context.textSecondary, fontSize: 11),
                       ),
                     ],
                   ),
@@ -387,7 +386,7 @@ class _RevisionScreenState extends ConsumerState<RevisionScreen> with SingleTick
                   context.push('/exam/rev_$targetId');
                 },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: isDue ? AppColors.forestGreen : AppColors.surfaceWhite,
+                  backgroundColor: isDue ? AppColors.forestGreen : context.cardColor,
                   foregroundColor: isDue ? Colors.white : AppColors.forestGreen,
                   padding: const EdgeInsets.symmetric(vertical: 12),
                   shape: RoundedRectangleBorder(
@@ -425,9 +424,9 @@ class _RevisionScreenState extends ConsumerState<RevisionScreen> with SingleTick
     return Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        gradient: AppColors.cardGradient,
+        color: context.cardColor,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppColors.borderSubtle),
+        border: Border.all(color: context.borderColor),
       ),
       child: Row(
         children: [
@@ -462,7 +461,7 @@ class _RevisionScreenState extends ConsumerState<RevisionScreen> with SingleTick
               context.push('/exam/rev_$targetId');
             },
             style: OutlinedButton.styleFrom(
-              side: const BorderSide(color: AppColors.borderSubtle),
+              side: BorderSide(color: context.borderColor),
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
             ),

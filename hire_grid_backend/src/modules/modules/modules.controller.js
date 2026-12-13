@@ -1,6 +1,7 @@
 const modulesService = require("./modules.service");
 const { pool } = require("../../database/connection");
 const { validateContentManagerPlatformAccess } = require("../../utils/platformHelper");
+const { broadcastEntityEvent } = require("../../services/realtime.service");
 
 class ModulesController {
   async getModules(req, res, next) {
@@ -24,6 +25,13 @@ class ModulesController {
       }
       validateContentManagerPlatformAccess(req.user, targetPlatform, existingPlatform);
       const result = await modulesService.saveModules(req.body);
+      broadcastEntityEvent({
+        entity: "module",
+        action: targetId ? "updated" : "created",
+        id: targetId || "multi",
+        platform: targetPlatform,
+        data: { id: targetId, platform: targetPlatform }
+      });
       res.json(result);
     } catch (err) {
       res.status(err.statusCode || 500).json({ error: err.message });
@@ -37,6 +45,13 @@ class ModulesController {
       if (existing.rows.length > 0) existingPlatform = existing.rows[0].platform;
       validateContentManagerPlatformAccess(req.user, null, existingPlatform);
       const result = await modulesService.deleteModule(req.params.id);
+      broadcastEntityEvent({
+        entity: "module",
+        action: "deleted",
+        id: req.params.id,
+        platform: "both",
+        data: { id: req.params.id }
+      });
       res.json(result);
     } catch (err) {
       res.status(err.statusCode || 500).json({ error: err.message });

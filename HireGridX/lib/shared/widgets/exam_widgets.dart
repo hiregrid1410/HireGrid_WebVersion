@@ -21,7 +21,7 @@ class MCQOptionTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Color borderColor = AppColors.softBeigeGrey;
-    Color bgColor = AppColors.surfaceWhite;
+    Color bgColor = context.cardColor;
     Color labelBgColor = AppColors.paleMint;
     Color labelTextColor = AppColors.forestGreen;
 
@@ -86,7 +86,7 @@ class MCQOptionTile extends StatelessWidget {
                   child: Text(
                     text,
                     style: AppTextStyles.bodyMd.copyWith(
-                      color: AppColors.textPrimary,
+                      color: context.textPrimary,
                       fontWeight: state == MCQState.selected ? FontWeight.w600 : FontWeight.w400,
                     ),
                   ),

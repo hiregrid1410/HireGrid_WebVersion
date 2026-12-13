@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 import '../../features/splash/splash_screen.dart';
 import '../../features/auth/login_screen.dart';
 import '../../features/auth/signup_screen.dart';
-import '../../features/auth/otp_verify_screen.dart';
 import '../../features/auth/forgot_password_screen.dart';
 import '../../features/onboarding/branch_selection_screen.dart';
 
@@ -28,6 +27,7 @@ import '../../features/settings/settings_screen.dart';
 import '../../features/support/help_support_screen.dart';
 import '../../features/support/send_feedback_screen.dart';
 import '../../features/notifications/notifications_screen.dart';
+import '../../features/news/news_screen.dart';
 import '../../features/common/motivation_screen.dart';
 import '../../features/revision/revision_screen.dart';
 
@@ -57,13 +57,6 @@ final appRouter = GoRouter(
     GoRoute(
       path: '/signup',
       builder: (context, state) => const SignUpScreen(),
-    ),
-    GoRoute(
-      path: '/otp-verify',
-      builder: (context, state) {
-        final email = state.uri.queryParameters['email'] ?? '';
-        return OtpVerifyScreen(email: email);
-      },
     ),
     GoRoute(
       path: '/forgot-password',
@@ -225,6 +218,10 @@ final appRouter = GoRouter(
     GoRoute(
       path: '/notifications',
       builder: (context, state) => const NotificationsScreen(),
+    ),
+    GoRoute(
+      path: '/news',
+      builder: (context, state) => const NewsScreen(),
     ),
     GoRoute(
       path: '/motivation',

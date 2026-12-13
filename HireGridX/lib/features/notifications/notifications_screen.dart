@@ -116,12 +116,12 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                         children: [
                           Text(
                             'Notifications are disabled',
-                            style: AppTextStyles.bodySm.copyWith(fontWeight: FontWeight.w700, color: AppColors.textPrimary),
+                            style: AppTextStyles.bodySm.copyWith(fontWeight: FontWeight.w700, color: context.textPrimary),
                           ),
                           const SizedBox(height: 2),
                           Text(
                             'Enable alerts to get instant mission & exam reminders.',
-                            style: AppTextStyles.label.copyWith(color: AppColors.textSecondary),
+                            style: AppTextStyles.label.copyWith(color: context.textSecondary),
                           ),
                         ],
                       ),
@@ -265,10 +265,10 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.primaryGreen : AppColors.surfaceCard,
+          color: isSelected ? AppColors.primaryGreen : context.cardColor,
           borderRadius: BorderRadius.circular(999),
           border: Border.all(
-            color: isSelected ? AppColors.primaryGreen : AppColors.borderSubtle,
+            color: isSelected ? AppColors.primaryGreen : context.borderColor,
             width: 1,
           ),
         ),
@@ -278,7 +278,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
             Text(
               label,
               style: AppTextStyles.bodySm.copyWith(
-                color: isSelected ? Colors.white : AppColors.textSecondary,
+                color: isSelected ? Colors.white : context.textSecondary,
                 fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
                 fontSize: 13,
               ),
@@ -288,7 +288,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
                 decoration: BoxDecoration(
-                  color: isSelected ? Colors.white.withOpacity(0.25) : AppColors.borderSubtle,
+                  color: isSelected ? Colors.white.withOpacity(0.25) : context.borderColor,
                   borderRadius: BorderRadius.circular(999),
                 ),
                 child: Text(
@@ -398,10 +398,10 @@ class _NotificationCard extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: notification.isRead ? AppColors.surfaceCard : AppColors.surfaceCardElevated,
+            color: notification.isRead ? context.cardColor : context.cardColorElevated,
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
-              color: notification.isRead ? AppColors.borderSubtle : AppColors.primaryGreen.withOpacity(0.35),
+              color: notification.isRead ? context.borderColor : AppColors.primaryGreen.withOpacity(0.35),
               width: notification.isRead ? 1 : 1.5,
             ),
             boxShadow: notification.isRead
@@ -460,7 +460,7 @@ class _NotificationCard extends StatelessWidget {
                             notification.title,
                             style: AppTextStyles.bodyMd.copyWith(
                               fontWeight: notification.isRead ? FontWeight.w600 : FontWeight.w700,
-                              color: AppColors.textPrimary,
+                              color: context.textPrimary,
                               fontSize: 14,
                             ),
                           ),
@@ -479,7 +479,7 @@ class _NotificationCard extends StatelessWidget {
                     Text(
                       notification.message,
                       style: AppTextStyles.bodySm.copyWith(
-                        color: AppColors.textSecondary,
+                        color: context.textSecondary,
                         fontSize: 13,
                         height: 1.35,
                       ),

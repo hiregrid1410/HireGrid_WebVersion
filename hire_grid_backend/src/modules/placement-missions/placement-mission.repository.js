@@ -56,8 +56,13 @@ class PlacementMissionRepository {
     let query = `SELECT m.id, m.title, m.description, m.time_limit AS "timeLimit", m.total_marks AS "totalMarks",
               m.start_time AS "startTime", m.end_time AS "endTime", m.publication_status AS "publicationStatus",
               m.platform AS "platform",
-              (SELECT COUNT(*) FROM questions q WHERE q.module_id = m.id) AS "questionCount"
+              COALESCE(qc.count, 0)::text AS "questionCount"
        FROM modules m
+       LEFT JOIN (
+         SELECT module_id, COUNT(*) AS count
+         FROM questions
+         GROUP BY module_id
+       ) qc ON qc.module_id = m.id
        WHERE m.is_placement_mission = TRUE AND m.is_active = TRUE AND m.cycle_id = $1
          AND (UPPER(m.publication_status) = 'PUBLISHED' OR m.publication_status IS NULL)
          AND EXISTS (

@@ -56,8 +56,13 @@ class ModulesRepository {
         m.is_placement_mission AS "isPlacementMission",
         m.cycle_id AS "cycleId",
         m.platform AS "platform",
-        (SELECT COUNT(*) FROM questions q WHERE q.module_id = m.id) AS "questionCount"
+        COALESCE(qc.count, 0)::text AS "questionCount"
       FROM modules m
+      LEFT JOIN (
+        SELECT module_id, COUNT(*) AS count
+        FROM questions
+        GROUP BY module_id
+      ) qc ON qc.module_id = m.id
       ${filterClause}
     `;
     const { sql, values } = applyQueryModifiers(baseQuery, query, 'COALESCE(m.display_order, 999999) ASC, m.created_at ASC', userBranchId, platform, role);

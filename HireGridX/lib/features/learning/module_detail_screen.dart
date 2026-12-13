@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/text_styles.dart';
-import '../../data/models/module_model.dart';
 import '../../shared/widgets/stat_widgets.dart';
 import '../../shared/widgets/app_buttons.dart';
 import '../../shared/widgets/utility_widgets.dart';
@@ -62,9 +61,9 @@ class ModuleDetailScreen extends ConsumerWidget {
                     width: double.infinity,
                     padding: const EdgeInsets.all(20),
                     decoration: BoxDecoration(
-                      gradient: AppColors.cardGradient,
+                      color: context.cardColor,
                       borderRadius: BorderRadius.circular(18),
-                      border: Border.all(color: AppColors.borderSubtle),
+                      border: Border.all(color: context.borderColor),
                     ),
                     child: Column(
                       children: [
@@ -84,7 +83,7 @@ class ModuleDetailScreen extends ConsumerWidget {
                         const SizedBox(height: 4),
                         Text(
                           '${module.category} • 20 Qs • 30 mins',
-                          style: AppTextStyles.bodySm.copyWith(color: AppColors.textSecondary),
+                          style: AppTextStyles.bodySm.copyWith(color: context.textSecondary),
                         ),
                         const SizedBox(height: 10),
                         TierBadge(isPremium: module.isPremium),
@@ -97,9 +96,9 @@ class ModuleDetailScreen extends ConsumerWidget {
                   Container(
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
-                      color: AppColors.surfaceCard,
+                      color: context.cardColor,
                       borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: AppColors.borderSubtle),
+                      border: Border.all(color: context.borderColor),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -108,7 +107,7 @@ class ModuleDetailScreen extends ConsumerWidget {
                         const SizedBox(height: 8),
                         Text(
                           module.description,
-                          style: AppTextStyles.bodyMd.copyWith(color: AppColors.textSecondary),
+                          style: AppTextStyles.bodyMd.copyWith(color: context.textSecondary),
                         ),
                         const SizedBox(height: 16),
                         Row(
@@ -120,7 +119,7 @@ class ModuleDetailScreen extends ConsumerWidget {
                                   ScaffoldMessenger.of(context).showSnackBar(
                                     SnackBar(
                                       content: Text('Syllabus PDF will open in reader', style: AppTextStyles.bodySm),
-                                      backgroundColor: AppColors.surfaceCardElevated,
+                                      backgroundColor: context.cardColorElevated,
                                     ),
                                   );
                                 },
@@ -153,9 +152,9 @@ class ModuleDetailScreen extends ConsumerWidget {
                       margin: const EdgeInsets.only(bottom: 12),
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
-                        color: AppColors.surfaceCard,
+                        color: context.cardColor,
                         borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: AppColors.borderSubtle),
+                        border: Border.all(color: context.borderColor),
                       ),
                       child: Row(
                         children: [
@@ -163,7 +162,7 @@ class ModuleDetailScreen extends ConsumerWidget {
                             width: 44,
                             height: 44,
                             decoration: BoxDecoration(
-                              color: isLocked ? AppColors.surfaceInput : AppColors.accentYellow.withOpacity(0.12),
+                              color: isLocked ? context.inputColor : AppColors.accentYellow.withOpacity(0.12),
                               borderRadius: BorderRadius.circular(12),
                             ),
                             child: Icon(
@@ -181,13 +180,13 @@ class ModuleDetailScreen extends ConsumerWidget {
                                   test.title,
                                   style: AppTextStyles.bodyMd.copyWith(
                                     fontWeight: FontWeight.w700,
-                                    color: isLocked ? AppColors.textMuted : AppColors.textPrimary,
+                                    color: isLocked ? AppColors.textMuted : context.textPrimary,
                                   ),
                                 ),
                                 const SizedBox(height: 2),
                                 Text(
                                   '${test.questionCount} Qs • ${test.durationMinutes} mins',
-                                  style: AppTextStyles.bodySm.copyWith(color: AppColors.textSecondary),
+                                  style: AppTextStyles.bodySm.copyWith(color: context.textSecondary),
                                 ),
                               ],
                             ),

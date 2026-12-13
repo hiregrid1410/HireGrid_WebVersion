@@ -88,9 +88,9 @@ class _PaymentMethodScreenState extends ConsumerState<PaymentMethodScreen> {
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: AppColors.surfaceCard,
+                  color: context.cardColor,
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: AppColors.borderSubtle),
+                  border: Border.all(color: context.borderColor),
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -100,7 +100,7 @@ class _PaymentMethodScreenState extends ConsumerState<PaymentMethodScreen> {
                       children: [
                         Text('Premium Membership Access', style: AppTextStyles.h3),
                         const SizedBox(height: 2),
-                        Text('Full Company Exams & Placement Missions', style: AppTextStyles.bodySm.copyWith(color: AppColors.textSecondary)),
+                        Text('Full Company Exams & Placement Missions', style: AppTextStyles.bodySm.copyWith(color: context.textSecondary)),
                       ],
                     ),
                     Text('₹199', style: AppTextStyles.h2.copyWith(color: AppColors.primaryGreen, fontWeight: FontWeight.w800)),
@@ -141,9 +141,9 @@ class _PaymentMethodScreenState extends ConsumerState<PaymentMethodScreen> {
                   width: double.infinity,
                   padding: const EdgeInsets.all(18),
                   decoration: BoxDecoration(
-                    color: AppColors.surfaceCardElevated,
+                    color: context.cardColorElevated,
                     borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: AppColors.borderSubtle),
+                    border: Border.all(color: context.borderColor),
                   ),
                   child: Column(
                     children: [
@@ -166,9 +166,9 @@ class _PaymentMethodScreenState extends ConsumerState<PaymentMethodScreen> {
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                         decoration: BoxDecoration(
-                          color: AppColors.surfaceInput,
+                          color: context.inputColor,
                           borderRadius: BorderRadius.circular(8),
-                          border: Border.all(color: AppColors.borderSubtle),
+                          border: Border.all(color: context.borderColor),
                         ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
@@ -212,10 +212,10 @@ class _PaymentMethodScreenState extends ConsumerState<PaymentMethodScreen> {
                   child: Container(
                     padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 16),
                     decoration: BoxDecoration(
-                      color: _isProofUploaded ? AppColors.primaryGreen.withOpacity(0.08) : AppColors.surfaceCard,
+                      color: _isProofUploaded ? AppColors.primaryGreen.withOpacity(0.08) : context.cardColor,
                       borderRadius: BorderRadius.circular(14),
                       border: Border.all(
-                        color: _isProofUploaded ? AppColors.primaryGreen : AppColors.borderSubtle,
+                        color: _isProofUploaded ? AppColors.primaryGreen : context.borderColor,
                         style: BorderStyle.solid,
                       ),
                     ),
@@ -231,7 +231,7 @@ class _PaymentMethodScreenState extends ConsumerState<PaymentMethodScreen> {
                         Text(
                           _isProofUploaded ? 'Screenshot Attached (tap to replace)' : 'Upload Payment Screenshot',
                           style: AppTextStyles.bodyMd.copyWith(
-                            color: _isProofUploaded ? AppColors.primaryGreen : AppColors.textSecondary,
+                            color: _isProofUploaded ? AppColors.primaryGreen : context.textSecondary,
                             fontWeight: FontWeight.w600,
                           ),
                         ),

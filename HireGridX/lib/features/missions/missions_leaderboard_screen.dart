@@ -45,7 +45,7 @@ class _MissionsLeaderboardScreenState extends ConsumerState<MissionsLeaderboardS
           indicatorColor: AppColors.primaryGreen,
           indicatorWeight: 3,
           labelColor: AppColors.primaryGreen,
-          unselectedLabelColor: AppColors.textSecondary,
+          unselectedLabelColor: context.textSecondary,
           labelStyle: AppTextStyles.bodyMd.copyWith(fontWeight: FontWeight.w700),
           unselectedLabelStyle: AppTextStyles.bodyMd,
           tabs: const [
@@ -79,7 +79,7 @@ class _MissionsLeaderboardScreenState extends ConsumerState<MissionsLeaderboardS
 
     return RefreshIndicator(
       color: AppColors.primaryGreen,
-      backgroundColor: AppColors.surfaceCardElevated,
+      backgroundColor: context.cardColorElevated,
       onRefresh: () async {
         ref.refresh(currentMissionProvider);
         ref.refresh(currentUserProvider);
@@ -94,9 +94,9 @@ class _MissionsLeaderboardScreenState extends ConsumerState<MissionsLeaderboardS
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
               decoration: BoxDecoration(
-                color: AppColors.surfaceInput,
+                color: context.inputColor,
                 borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: AppColors.borderSubtle),
+                border: Border.all(color: context.borderColor),
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
@@ -139,7 +139,7 @@ class _MissionsLeaderboardScreenState extends ConsumerState<MissionsLeaderboardS
                   return Container(
                     padding: const EdgeInsets.all(20),
                     decoration: BoxDecoration(
-                      gradient: AppColors.cardGradient,
+                      color: context.cardColor,
                       borderRadius: BorderRadius.circular(18),
                       border: Border.all(color: AppColors.primaryGreen.withOpacity(0.4)),
                     ),
@@ -184,7 +184,7 @@ class _MissionsLeaderboardScreenState extends ConsumerState<MissionsLeaderboardS
                         const SizedBox(height: 16),
                         Text(
                           mission.description,
-                          style: AppTextStyles.bodySm.copyWith(color: AppColors.textSecondary),
+                          style: AppTextStyles.bodySm.copyWith(color: context.textSecondary),
                         ),
                         const SizedBox(height: 20),
                         SizedBox(
@@ -214,7 +214,7 @@ class _MissionsLeaderboardScreenState extends ConsumerState<MissionsLeaderboardS
   ) {
     return RefreshIndicator(
       color: AppColors.primaryGreen,
-      backgroundColor: AppColors.surfaceCardElevated,
+      backgroundColor: context.cardColorElevated,
       onRefresh: () async {
         ref.refresh(leaderboardProvider);
       },
@@ -233,9 +233,9 @@ class _MissionsLeaderboardScreenState extends ConsumerState<MissionsLeaderboardS
                 return Container(
                   padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 16),
                   decoration: BoxDecoration(
-                    color: AppColors.surfaceCard,
+                    color: context.cardColor,
                     borderRadius: BorderRadius.circular(18),
-                    border: Border.all(color: AppColors.borderSubtle),
+                    border: Border.all(color: context.borderColor),
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -290,10 +290,10 @@ class _MissionsLeaderboardScreenState extends ConsumerState<MissionsLeaderboardS
                     return Container(
                       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                       decoration: BoxDecoration(
-                        color: isUser ? AppColors.primaryGreen.withOpacity(0.12) : AppColors.surfaceCard,
+                        color: isUser ? AppColors.primaryGreen.withOpacity(0.12) : context.cardColor,
                         borderRadius: BorderRadius.circular(14),
                         border: Border.all(
-                          color: isUser ? AppColors.primaryGreen : AppColors.borderSubtle,
+                          color: isUser ? AppColors.primaryGreen : context.borderColor,
                           width: isUser ? 1.5 : 1,
                         ),
                       ),
@@ -314,12 +314,12 @@ class _MissionsLeaderboardScreenState extends ConsumerState<MissionsLeaderboardS
                           // Student Avatar
                           CircleAvatar(
                             radius: 16,
-                            backgroundColor: AppColors.surfaceCardElevated,
+                            backgroundColor: context.cardColorElevated,
                             child: Text(
                               entry.name.substring(0, 1).toUpperCase(),
                               style: AppTextStyles.bodySm.copyWith(
                                 fontWeight: FontWeight.w700,
-                                color: isUser ? AppColors.primaryGreen : AppColors.textPrimary,
+                                color: isUser ? AppColors.primaryGreen : context.textPrimary,
                               ),
                             ),
                           ),
@@ -333,7 +333,7 @@ class _MissionsLeaderboardScreenState extends ConsumerState<MissionsLeaderboardS
                                   entry.name,
                                   style: AppTextStyles.bodyMd.copyWith(
                                     fontWeight: FontWeight.w700,
-                                    color: isUser ? AppColors.primaryGreen : AppColors.textPrimary,
+                                    color: isUser ? AppColors.primaryGreen : context.textPrimary,
                                   ),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,

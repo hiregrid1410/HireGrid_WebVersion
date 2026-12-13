@@ -1,4 +1,6 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../core/storage/token_storage.dart';
 import '../core/device/device_info_service.dart';
 import '../core/network/dio_client.dart';
@@ -12,6 +14,7 @@ import '../data/models/mission_model.dart';
 import '../data/models/plan_model.dart';
 import '../data/models/device_model.dart';
 import '../data/models/revision_model.dart';
+import '../data/models/news_model.dart';
 
 // ==========================================
 // CORE INFRASTRUCTURE PROVIDERS
@@ -19,6 +22,35 @@ import '../data/models/revision_model.dart';
 
 final tokenStorageProvider = Provider<TokenStorage>((ref) {
   return TokenStorage();
+});
+
+class ThemeModeNotifier extends StateNotifier<ThemeMode> {
+  static const String _prefKey = 'app_theme_mode';
+
+  ThemeModeNotifier() : super(ThemeMode.light) {
+    _loadTheme();
+  }
+
+  Future<void> _loadTheme() async {
+    final prefs = await SharedPreferences.getInstance();
+    final saved = prefs.getString(_prefKey);
+    if (saved == 'dark') {
+      state = ThemeMode.dark;
+    } else {
+      state = ThemeMode.light;
+    }
+  }
+
+  Future<void> toggleTheme() async {
+    final next = state == ThemeMode.dark ? ThemeMode.light : ThemeMode.dark;
+    state = next;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_prefKey, next == ThemeMode.dark ? 'dark' : 'light');
+  }
+}
+
+final themeModeProvider = StateNotifierProvider<ThemeModeNotifier, ThemeMode>((ref) {
+  return ThemeModeNotifier();
 });
 
 final deviceInfoServiceProvider = Provider<DeviceInfoService>((ref) {
@@ -109,6 +141,24 @@ final revisionRepositoryProvider = Provider<RevisionRepository>((ref) {
   return HttpRevisionRepository(client);
 });
 
+final newsRepositoryProvider = Provider<NewsRepository>((ref) {
+  final useMock = ref.watch(useMockRepositoriesProvider);
+  if (useMock) return MockNewsRepository();
+  final client = ref.watch(dioClientProvider);
+  return HttpNewsRepository(client);
+});
+
+final newsForceRefreshProvider = StateProvider<bool>((ref) => false);
+
+final newsListProvider = FutureProvider<List<NewsPostModel>>((ref) async {
+  final repo = ref.watch(newsRepositoryProvider);
+  final forceRefresh = ref.watch(newsForceRefreshProvider);
+  if (forceRefresh) {
+    Future.microtask(() => ref.read(newsForceRefreshProvider.notifier).state = false);
+  }
+  return repo.getPublishedNews(forceRefresh: forceRefresh);
+});
+
 final revisionSchedulesProvider = FutureProvider.autoDispose<RevisionSchedulesResponse>((ref) async {
   final repo = ref.watch(revisionRepositoryProvider);
   return repo.getRevisionSchedules();
@@ -162,10 +212,17 @@ class CurrentUserNotifier extends StateNotifier<AsyncValue<UserModel?>> {
 // Companies List provider
 final companiesFilterProvider = StateProvider<String>((ref) => 'All');
 
+final companiesForceRefreshProvider = StateProvider<bool>((ref) => false);
+
 final companiesListProvider = FutureProvider<List<CompanyModel>>((ref) async {
   final repo = ref.watch(companyRepositoryProvider);
   final filter = ref.watch(companiesFilterProvider);
-  return repo.getCompanies(filter: filter.toLowerCase());
+  final forceRefresh = ref.watch(companiesForceRefreshProvider);
+  if (forceRefresh) {
+    // Reset back to false for subsequent normal reads
+    Future.microtask(() => ref.read(companiesForceRefreshProvider.notifier).state = false);
+  }
+  return repo.getCompanies(filter: filter.toLowerCase(), forceRefresh: forceRefresh);
 });
 
 final companyDetailProvider = FutureProvider.autoDispose.family<CompanyModel?, String>((ref, id) async {
