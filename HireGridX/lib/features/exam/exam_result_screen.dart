@@ -23,6 +23,7 @@ class ExamResultScreen extends ConsumerStatefulWidget {
 class _ExamResultScreenState extends ConsumerState<ExamResultScreen> {
   late ConfettiController _confettiController;
   bool _showDetailedReport = false;
+  bool _isLoading = true;
   ExamResultModel? _result;
 
   @override
@@ -34,11 +35,18 @@ class _ExamResultScreenState extends ConsumerState<ExamResultScreen> {
   }
 
   void _loadResult() async {
-    final result = await ref.read(examRepositoryProvider).getExamResult(widget.attemptId);
-    if (mounted && result != null) {
-      setState(() {
-        _result = result;
-      });
+    try {
+      final result = await ref.read(examRepositoryProvider).getExamResult(widget.attemptId);
+      if (mounted) {
+        setState(() {
+          _result = result;
+          _isLoading = false;
+        });
+      }
+    } catch (_) {
+      if (mounted) {
+        setState(() => _isLoading = false);
+      }
     }
   }
 
@@ -58,7 +66,11 @@ class _ExamResultScreenState extends ConsumerState<ExamResultScreen> {
       body: Stack(
         children: [
           SafeArea(
-            child: SingleChildScrollView(
+            child: _isLoading
+                ? Center(
+                    child: CircularProgressIndicator(color: context.primaryGreen),
+                  )
+                : SingleChildScrollView(
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
               child: Column(
                 children: [
@@ -68,11 +80,11 @@ class _ExamResultScreenState extends ConsumerState<ExamResultScreen> {
                     width: 72,
                     height: 72,
                     decoration: BoxDecoration(
-                      color: AppColors.accentYellow.withOpacity(0.15),
+                      color: AppColors.warning.withOpacity(0.15),
                       shape: BoxShape.circle,
                     ),
                     child: const Center(
-                      child: Icon(Icons.emoji_events_rounded, color: AppColors.accentYellow, size: 40),
+                      child: Icon(Icons.emoji_events_rounded, color: AppColors.warning, size: 40),
                     ),
                   ).animate().scale(curve: Curves.easeOutBack),
                   const SizedBox(height: 16),
@@ -102,7 +114,7 @@ class _ExamResultScreenState extends ConsumerState<ExamResultScreen> {
                       Expanded(
                         child: _buildScoreStatCard(
                           label: 'Score',
-                          value: _result != null ? _result!.scorePercentage.toStringAsFixed(1) : '85.5',
+                          value: _result != null ? _result!.scorePercentage.toStringAsFixed(1) : '0.0',
                           subvalue: '/ 100',
                           valueColor: AppColors.primaryGreen,
                         ),
@@ -111,7 +123,7 @@ class _ExamResultScreenState extends ConsumerState<ExamResultScreen> {
                       Expanded(
                         child: _buildScoreStatCard(
                           label: 'Accuracy',
-                          value: _result != null ? '${_result!.accuracyPercentage}%' : '90%',
+                          value: _result != null ? '${_result!.accuracyPercentage}%' : '0%',
                           subvalue: '',
                           valueColor: AppColors.info,
                         ),
@@ -125,7 +137,7 @@ class _ExamResultScreenState extends ConsumerState<ExamResultScreen> {
                       Expanded(
                         child: _buildScoreStatCard(
                           label: 'Correct',
-                          value: _result != null ? '${_result!.correctCount}' : '18',
+                          value: _result != null ? '${_result!.correctCount}' : '0',
                           subvalue: '',
                           valueColor: AppColors.primaryGreen,
                         ),
@@ -134,7 +146,7 @@ class _ExamResultScreenState extends ConsumerState<ExamResultScreen> {
                       Expanded(
                         child: _buildScoreStatCard(
                           label: 'Wrong',
-                          value: _result != null ? '${_result!.wrongCount}' : '2',
+                          value: _result != null ? '${_result!.wrongCount}' : '0',
                           subvalue: '',
                           valueColor: AppColors.danger,
                         ),
@@ -159,7 +171,7 @@ class _ExamResultScreenState extends ConsumerState<ExamResultScreen> {
                           label: 'Time Taken',
                           value: _result != null
                               ? '${_result!.timeTakenSeconds ~/ 60}m ${_result!.timeTakenSeconds % 60}s'
-                              : '22m 30s',
+                              : '0m 0s',
                           subvalue: '',
                           valueColor: context.textPrimary,
                         ),
@@ -179,13 +191,13 @@ class _ExamResultScreenState extends ConsumerState<ExamResultScreen> {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        const Icon(Icons.star_rounded, color: AppColors.accentYellow, size: 24),
+                        const Icon(Icons.star_rounded, color: AppColors.warning, size: 24),
                         const SizedBox(width: 8),
                         Text('XP Earned: ', style: AppTextStyles.bodyMd.copyWith(fontWeight: FontWeight.w600)),
                         Text(
-                          _result != null ? '+${_result!.xpEarned} XP' : '+150 XP',
+                          _result != null ? '+${_result!.xpEarned} XP' : '+0 XP',
                           style: AppTextStyles.h3.copyWith(
-                            color: AppColors.accentYellow,
+                            color: AppColors.warning,
                             fontWeight: FontWeight.w800,
                           ),
                         ),

@@ -4,7 +4,7 @@ const isWebAllowedItem = (item) => {
   const p = (item.platform || "both").toString().trim().toLowerCase();
   return p === "web" || p === "both";
 };
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useMemo } from "react";
 import { useLocation, Navigate, useNavigate } from "react-router-dom";
 import {
   Menu,

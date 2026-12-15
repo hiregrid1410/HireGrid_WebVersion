@@ -392,7 +392,7 @@ class LockedContentCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: context.cardColor,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppColors.accentYellow.withOpacity(0.3)),
+        border: Border.all(color: AppColors.warning.withOpacity(0.35)),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -401,18 +401,18 @@ class LockedContentCard extends StatelessWidget {
             width: 56,
             height: 56,
             decoration: BoxDecoration(
-              color: AppColors.accentYellow.withOpacity(0.12),
+              color: AppColors.warning.withOpacity(0.12),
               shape: BoxShape.circle,
             ),
             child: const Center(
-              child: Icon(Icons.lock_outline_rounded, color: AppColors.accentYellow, size: 28),
+              child: Icon(Icons.lock_outline_rounded, color: AppColors.warning, size: 28),
             ),
           ),
           const SizedBox(height: 16),
           Text(
             title,
             style: AppTextStyles.h2.copyWith(
-              color: AppColors.accentYellow,
+              color: context.textPrimary,
               fontWeight: FontWeight.w800,
             ),
             textAlign: TextAlign.center,

@@ -14,30 +14,55 @@ class ProfileScreen extends ConsumerWidget {
   void _showLogoutDialog(BuildContext context, WidgetRef ref) {
     showDialog(
       context: context,
-      builder: (context) => AlertDialog(
-        backgroundColor: context.cardColor,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-        title: Text('Log Out?', style: AppTextStyles.h2),
-        content: Text('Are you sure you want to log out of HireGridX?', style: AppTextStyles.bodyMd),
+      builder: (ctx) => AlertDialog(
+        backgroundColor: ctx.cardColor,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+          side: BorderSide(color: ctx.borderColor),
+        ),
+        title: Text('Log Out?', style: AppTextStyles.h3.copyWith(color: ctx.textPrimary)),
+        content: Text(
+          'Are you sure you want to log out of HireGridX?',
+          style: AppTextStyles.bodyMd.copyWith(color: ctx.textSecondary),
+        ),
+        actionsPadding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
         actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text('Cancel', style: AppTextStyles.bodyMd.copyWith(color: AppColors.textMuted)),
-          ),
-          ElevatedButton(
-            onPressed: () async {
-              Navigator.pop(context);
-              await ref.read(authRepositoryProvider).logout();
-              ref.read(currentUserProvider.notifier).clearUser();
-              if (context.mounted) {
-                context.go('/login');
-              }
-            },
-            style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.danger,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-            ),
-            child: Text('Log Out', style: AppTextStyles.button.copyWith(color: Colors.white)),
+          Row(
+            children: [
+              Expanded(
+                child: OutlinedButton(
+                  style: OutlinedButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(vertical: 12),
+                    side: BorderSide(color: ctx.borderColor),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  ),
+                  onPressed: () => Navigator.of(ctx).pop(),
+                  child: Text('Cancel', style: AppTextStyles.button.copyWith(color: ctx.textPrimary)),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.danger,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(vertical: 12),
+                    elevation: 0,
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  ),
+                  onPressed: () async {
+                    Navigator.of(ctx).pop();
+                    await ref.read(authRepositoryProvider).logout();
+                    ref.read(currentUserProvider.notifier).clearUser();
+                    if (context.mounted) {
+                      context.go('/login');
+                    }
+                  },
+                  child: Text('Log Out', style: AppTextStyles.button.copyWith(color: Colors.white)),
+                ),
+              ),
+            ],
           ),
         ],
       ),

@@ -230,16 +230,8 @@ export function StudentHierarchyView({
         onSelectPurchaseItem(matchedPlan, "plan");
         onRedirectToTab("plans");
       }
-    } else {
-      const pkg = getClosestPackage(isModule ? item : null);
-      if (pkg) {
-        if (pkg.type === "company" && onSelectPurchaseItem && onRedirectToTab) {
-          onSelectPurchaseItem(pkg.node, "company");
-          onRedirectToTab("companies");
-        } else {
-          setPreviewPackageItem(pkg);
-        }
-      }
+    } else if (onRedirectToTab) {
+      onRedirectToTab("plans");
     }
   };
 

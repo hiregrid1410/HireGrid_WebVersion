@@ -620,9 +620,30 @@ class ExamAttemptsService {
     }
 
     const correctAnswersMap = {};
+    let computedCorrect = 0;
+    let attemptedCount = 0;
     questionsList.forEach(q => {
       correctAnswersMap[q.id] = q.correctAnswerIndex;
+      const userAns = answers[q.id];
+      const isAttempted = userAns !== undefined && userAns !== null && String(userAns).trim() !== "";
+      if (isAttempted) {
+        attemptedCount++;
+        if (String(userAns) === String(q.correctAnswerIndex)) {
+          computedCorrect++;
+        }
+      }
     });
+
+    const totalQuestions = questionsList.length;
+    const correctCount = answers._correctCount !== undefined ? Number(answers._correctCount) : computedCorrect;
+    const unattemptedCount = Math.max(0, totalQuestions - attemptedCount);
+    const wrongCount = Math.max(0, attemptedCount - correctCount);
+    const accuracy = attemptedCount > 0 ? Number(((correctCount / attemptedCount) * 100).toFixed(2)) : 0;
+    const timeTakenSeconds = answers._timeTakenSeconds !== undefined
+      ? Number(answers._timeTakenSeconds)
+      : (attempt.submitted_at && attempt.started_at
+          ? Math.max(0, Math.round((new Date(attempt.submitted_at) - new Date(attempt.started_at)) / 1000))
+          : 0);
 
     return {
       success: true,
@@ -631,8 +652,13 @@ class ExamAttemptsService {
       testTitle: moduleTitle,
       status: attempt.status,
       score: answers._score !== undefined ? answers._score : (attempt.score || 0),
-      correctCount: answers._correctCount !== undefined ? answers._correctCount : 0,
-      totalQuestions: questionsList.length,
+      correctCount,
+      wrongCount,
+      unattemptedCount,
+      attemptedCount,
+      totalQuestions,
+      accuracy,
+      timeTakenSeconds,
       xpEarned: answers._xpEarned !== undefined ? answers._xpEarned : 0,
       userAnswers: answers,
       correctAnswers: correctAnswersMap,

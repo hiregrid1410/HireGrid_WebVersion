@@ -689,11 +689,12 @@ class HttpExamRepository implements ExamRepository {
         wrong = (totalQuestions - correctCount).clamp(0, totalQuestions);
       }
 
+      final attempted = correctCount + wrong;
       final result = ExamResultModel(
         attemptId: attemptId,
         testTitle: testTitle ?? 'Assessment Test',
         scorePercentage: score,
-        accuracyPercentage: totalQuestions > 0 ? ((correctCount / totalQuestions) * 100).round() : 0,
+        accuracyPercentage: attempted > 0 ? ((correctCount / attempted) * 100).round() : 0,
         correctCount: correctCount,
         wrongCount: wrong,
         unattemptedCount: unattempted,
@@ -741,17 +742,29 @@ class HttpExamRepository implements ExamRepository {
         final score = (data['score'] is num) ? (data['score'] as num).toDouble() : 0.0;
         final correctCount = (data['correctCount'] is num) ? (data['correctCount'] as num).toInt() : 0;
         final totalQuestions = (data['totalQuestions'] is num) ? (data['totalQuestions'] as num).toInt() : questions.length;
+        final unattemptedCount = (data['unattemptedCount'] is num)
+            ? (data['unattemptedCount'] as num).toInt()
+            : questions.where((q) => cleanAnswers[q.id] == null || cleanAnswers[q.id]!.isEmpty).length;
+        final wrongCount = (data['wrongCount'] is num)
+            ? (data['wrongCount'] as num).toInt()
+            : (totalQuestions - correctCount - unattemptedCount).clamp(0, totalQuestions);
+        final timeTaken = (data['timeTakenSeconds'] is num) ? (data['timeTakenSeconds'] as num).toInt() : 0;
         final xp = (data['xpEarned'] is num) ? (data['xpEarned'] as num).toInt() : 0;
+
+        final attempted = correctCount + wrongCount;
+        final accuracy = (data['accuracy'] is num)
+            ? (data['accuracy'] as num).round()
+            : (attempted > 0 ? ((correctCount / attempted) * 100).round() : 0);
 
         final result = ExamResultModel(
           attemptId: attemptId,
           testTitle: data['testTitle']?.toString() ?? 'Assessment Test',
           scorePercentage: score,
-          accuracyPercentage: totalQuestions > 0 ? ((correctCount / totalQuestions) * 100).round() : 0,
+          accuracyPercentage: accuracy,
           correctCount: correctCount,
-          wrongCount: (totalQuestions - correctCount).clamp(0, totalQuestions),
-          unattemptedCount: 0,
-          timeTakenSeconds: 0,
+          wrongCount: wrongCount,
+          unattemptedCount: unattemptedCount,
+          timeTakenSeconds: timeTaken,
           xpEarned: xp,
           isPassed: score >= 60,
           userAnswers: cleanAnswers,
